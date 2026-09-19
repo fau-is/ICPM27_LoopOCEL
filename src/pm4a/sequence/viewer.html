@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LoopOCEL · Sequence explorer</title>
+  <style>__SEQUENCE_CSS__</style>
+</head>
+<body>
+  <a class="skip-link" href="#sequence-panel">Skip to sequence</a>
+  <header class="masthead">
+    <div><p class="eyebrow">LOOPOCEL / ANALYSIS WORKSPACE</p><h1>Sequence explorer</h1></div>
+    <p class="header-note">One trace. Many object perspectives.<span id="catalog-count">Loading embedded data…</span></p>
+  </header>
+  <main>
+    <section class="catalog-panel" aria-labelledby="catalog-title">
+      <div class="section-heading"><h2 id="catalog-title">Choose a trajectory</h2><span class="small-label">Freight forwarding · Round 3</span></div>
+      <div class="catalog-filters">
+        <label>Provider<select id="provider-filter"><option value="">All providers</option></select></label>
+        <label>Disclosure<select id="disclosure-filter"><option value="">All disclosure levels</option></select></label>
+        <label>History<select id="history-filter"><option value="">All history settings</option></select></label>
+        <label>Skill<select id="skill-filter"><option value="">All skill settings</option></select></label>
+        <label class="trace-picker">Trajectory<select id="trace-select" aria-describedby="trace-summary"></select></label>
+      </div>
+      <p id="trace-summary" class="summary-line" aria-live="polite"></p>
+    </section>
+
+    <section class="query-panel" aria-labelledby="query-title">
+      <div class="section-heading"><h2 id="query-title">Compose the view</h2><button id="reset-query" class="text-button" type="button">Reset view</button></div>
+      <div class="query-grid">
+        <div class="view-controls">
+          <label>Sequence lanes<select id="preset-select"><option value="response">Responses</option><option value="prompt-response">Prompt–Response</option><option value="prompt-response-process" selected>Prompt–Response–ProcessObject</option><option value="custom">Custom classes</option></select></label>
+          <fieldset id="custom-classes" class="class-checks" hidden><legend>Visible object classes</legend></fieldset>
+          <label>Context<select id="context-mode"><option value="matching">Matching Turns only</option><option value="full">Full trace, highlight matches</option></select></label>
+          <label class="checkbox-label"><input id="include-history" type="checkbox"> Include historical involvement in pin matching</label>
+        </div>
+        <div class="pin-controls">
+          <div class="pin-control-heading"><p class="control-label">Pin objects or events</p><label class="compact-label">Match<select id="pin-mode"><option value="any">ANY pin</option><option value="all">ALL pins</option></select></label></div>
+          <div class="pin-inputs">
+            <label>Kind<select id="pin-kind"><option value="object_id">Object ID</option><option value="object_type">Object class</option><option value="event_id">Event ID</option><option value="event_type">Event type</option></select></label>
+            <label class="pin-value-label">Value<input id="pin-value" type="text" list="pin-suggestions" autocomplete="off" placeholder="Choose or paste an identifier"></label>
+            <datalist id="pin-suggestions"></datalist>
+            <button id="add-pin" type="button" class="secondary-button">Add pin</button>
+          </div>
+          <div id="pins" class="pin-list" aria-live="polite"></div>
+          <p id="pin-message" class="helper" aria-live="polite">Pins select Turns by qualified object and event involvement.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="Sequence and record inspector">
+      <section id="sequence-panel" class="sequence-panel" aria-labelledby="sequence-title" tabindex="-1">
+        <div class="section-heading sequence-heading"><div><h2 id="sequence-title">Turn sequence</h2><p id="sequence-summary" class="helper" aria-live="polite"></p></div><button id="export-json" type="button" class="secondary-button">Export selection · JSON</button></div>
+        <p class="semantics-note">Rows follow recorded Turn order. Lane proximity is a projection, not a new relation or a causal claim. ProcessObject involvement does not by itself mean a state change.</p>
+        <div id="sequence-scroll" class="sequence-scroll"><div id="sequence" class="sequence-grid"></div></div>
+      </section>
+      <aside id="inspector" class="inspector" aria-labelledby="inspector-title"><div class="section-heading"><h2 id="inspector-title">Record inspector</h2></div><div id="inspector-content"><p class="empty-copy">Select a record in the sequence to inspect its attributes, qualified relations, and source provenance.</p></div></aside>
+    </section>
+    <section class="provenance-panel" aria-labelledby="provenance-title"><h2 id="provenance-title">Reading this view</h2><div class="reading-grid"><p><strong>Turn slices</strong><br>Choose object classes to project the same captured trajectory. Empty cells mean no object in that slice.</p><p><strong>Qualified involvement</strong><br>Object and event pins filter recorded involvement. Historical references are optional; observed data can be stale.</p><p><strong>Preserved order</strong><br>Hidden Turn ranges are shown explicitly. No direct Prompt → Response or Response → ProcessObject edge is inferred.</p></div><details><summary>Dataset provenance and reconstruction notes</summary><pre id="dataset-provenance"></pre></details></section>
+  </main>
+  <footer>LoopOCEL · Object-centric tracing of agentic processes <span>Offline artifact · No network requests</span></footer>
+  <noscript><div class="fatal-error">JavaScript is required to explore the embedded sequence data. The source OCEL files remain the authoritative records.</div></noscript>
+  <script type="application/json" id="sequence-data">__SEQUENCE_DATA__</script>
+  <script>window.SEQUENCE_DATA = JSON.parse(document.getElementById("sequence-data").textContent);</script>
+  <script>__SEQUENCE_JS__</script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+# LoopOCEL: Object-Centric Tracing of Agentic Processes
+
+Research artifact for the paper
+
+> **LoopOCEL: Object-Centric Tracing of Agentic Processes**
+> Weixin Wang, Felipe Toshiyuki Miamoto, Thi Hang Nguyen, Martin Matzner
+> Friedrich-Alexander University Erlangen-Nuremberg, Nuremberg, Bavaria, Germany
+> Submitted to the 8th International Conference on Process Mining (ICPM 2027).
+
+This repository contains the **experiment code**: the simulation runtimes, the
+converters that construct LoopOCEL logs, the verifiers that check those logs
+against the captured evidence, the analysis and audit scripts, their test
+suites, the sequence-view package, and the generator of the results figure.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `experiments/freight_round1/` | Primary freight run: runtime, OCEL converter, verifier, OCEL 2.0 JSON schema |
+| `experiments/tau_retail_round2/` | Retail study: source fetcher, converter, verifier, transcript audit, analysis |
+| `experiments/freight_ablation_round3/` | Context-ablation study: scenario, runtime, verifier, analyses, procedural skill template |
+| `experiments/freight_fixture_round4/` | Deterministic scripted fixture: generator, checks, verifier, corpus scan |
+| `experiments/freight_replication_round5/` | Seed replication: runtime and analysis |
+| `experiments/freight_temperature_round6/` | Temperature study: runtime, treatment audit, analysis |
+| `src/pm4a/sequence/` | Sequence-view package: model, CLI and browser viewer |
+| `tests/` | Sequence-view test suites (Python and Node) |
+| `figures/` | Generator of the results figure |
+
+Each experiment package is self-contained apart from a small number of
+cross-round imports (round 4 and round 6 import from rounds 1 and 3). Run
+commands from the repository root so that `experiments.<package>` resolves.
+
+## Environment
+
+Python 3.11 with the pinned dependencies:
+
+```sh
+python -m pip install -r requirements.txt
+```
+
+The verification runs for the paper used PM4Py 2.7.23.8; `requirements.txt`
+pins that version because native-table reconstruction is version-sensitive.
+Node.js is additionally required for the browser-viewer tests
+(`tests/validate_sequence_corpus_node.js`).
+
+Keep interpreter caches and temporary files outside the checkout:
+
+```sh
+export PYTHONPYCACHEPREFIX=/path/to/scratch/pycache
+export TMPDIR=/path/to/scratch/tmp
+```
+
+## Running the test suites
+
+Each experiment package carries a `tests_*.py` suite; the sequence-view
+suites live in `tests/`. From the repository root:
+
+```sh
+for suite in experiments/freight_round1 experiments/tau_retail_round2 \
+             experiments/freight_ablation_round3 \
+             experiments/freight_fixture_round4 \
+             experiments/freight_replication_round5 \
+             experiments/freight_temperature_round6; do
+  python -m unittest discover -s "$suite" -p 'tests_*.py' -v
+done
+
+PYTHONPATH=src python -m unittest discover -s tests -p 'test_sequence_*.py' -v
+```
+
+### Tests that require the separate evidence bundle
+
+Some tests read retained trajectories, captures or manifests from the authors'
+runs. Those files are **not** part of this repository. The tests are left in
+place and skip or fail depending on how each suite handles a missing input:
+
+| Suite | Reads from |
+|---|---|
+| `experiments/freight_ablation_round3` (`tests_analysis_skill.py`) | `results/freight-ablation-round3/trajectories/...` |
+| `experiments/freight_fixture_round4` (`corpus_scan.py`) | `results/freight-round1/`, `results/freight-ablation-round3*/` |
+| `experiments/freight_replication_round5` (`tests_replication.py`) | `results/freight-ablation-round3/` |
+| `experiments/freight_temperature_round6` (`tests_capture.py`) | `results/freight-ablation-round3/` |
+| `tests/test_sequence_view.py` (`RealSequenceIntegrationTests`) | `results/freight-ablation-round3/trajectories/...` under the repository root, or `LOOPOCEL_WORKSPACE` when set; skips when absent |
+
+The round 4 and round 5 suites write to a scratch directory, which defaults to
+the system temporary directory and is overridable:
+
+```sh
+export R04_SCRATCH=/path/to/scratch/r04
+export R05_SCRATCH=/path/to/scratch/r05
+```
+
+## Third-party retail source
+
+The public τ-bench retail trajectory file is **not redistributed here**. Fetch
+it with the released fetcher, which refuses to write anything unless the bytes
+match the pinned SHA-256:
+
+```sh
+python experiments/tau_retail_round2/fetch_source.py data/tau-retail-round2/source.json
+```
+
+- Source: <https://sierra-tau-bench-public.s3.us-west-2.amazonaws.com/submissions/gpt-5-2_sierra_2026-02-26/trajectories/gpt-5.2_high_retail_gpt-5.2_4trials.json>
+- Benchmark repository: <https://github.com/sierra-research/tau2-bench>
+- Pinned SHA-256: `76ad0d0a0c9b7f96cd07e8ab7efda68a266ef6d9fda74620abdad57de64e0449`
+
+The download location is listed in `.gitignore`. Consult the benchmark
+repository for the terms that govern the source file.
+
+## Converting, verifying and analysing your own runs
+
+```sh
+# Round 1 — construct and verify a freight log
+python experiments/freight_round1/convert.py <run-dir> --output <out-dir>
+python experiments/freight_round1/verify.py <run-dir> --output <out-dir>
+
+# Round 2 — convert and verify the retail source
+python experiments/tau_retail_round2/convert.py data/tau-retail-round2/source.json --output <out-dir>
+python experiments/tau_retail_round2/verify.py <out-dir> --output <out-dir>
+
+# Round 3 — verify one trajectory directory
+python experiments/freight_ablation_round3/verify.py <trajectory-dir> --output <out-dir>
+
+# Round 4 — generate, convert and verify the deterministic fixture
+python experiments/freight_fixture_round4/fixture.py --output <fixture-dir>
+python experiments/freight_fixture_round4/verify_fixture.py <fixture-dir>/run-1 --output <out-dir>
+
+# Rounds 5 and 6 — analysis and treatment audit over your own study root
+python experiments/freight_replication_round5/analyze.py <study-root> --output <out-dir>
+python experiments/freight_temperature_round6/audit_treatment.py <study-root> --output <out-dir>
+python experiments/freight_temperature_round6/analyze.py <study-root> --output <out-dir>
+```
+
+The round 4 fixture is scripted and deterministic: it needs no model calls and
+no retained data, so it is the quickest end-to-end check of the
+generate → convert → verify path.
+
+Running the freight runtimes for new trajectories requires an OpenAI-compatible
+inference endpoint; each runtime takes the endpoint as a command-line argument
+and defaults to a local address.
+
+## Which script produces which paper artifact
+
+Named without their outputs; the underlying inputs are the authors' retained
+result files, which are not part of this repository.
+
+| Paper artifact | Produced by |
+|---|---|
+| Figure `stage3-decision-counts` (decision distributions) | `figures/experiments/stage3_counts.py` |
+| Evaluation-table per-log check counts | each round's `verify.py` / `verify_fixture.py` |
+| Context-ablation and process tables | `experiments/freight_ablation_round3/analyze.py`, `summarize_process.py` |
+| Replication table | `experiments/freight_replication_round5/analyze.py` |
+| Temperature table and treatment audit | `experiments/freight_temperature_round6/analyze.py`, `audit_treatment.py` |
+| Sequence-view corpus check | `tests/validate_sequence_corpus.py` |
+
+## Reproducibility scope
+
+This repository is deliberately minimal. It supports three things:
+
+- **Regenerate what is deterministic or public.** The round 4 fixture is
+  generated, converted and verified by the code alone
+  (`experiments/freight_fixture_round4/fixture.py` → `verify_fixture.py`). The
+  round 2 retail study runs from the public source: fetch it with
+  `experiments/tau_retail_round2/fetch_source.py`, then convert and verify with
+  the released code. Neither needs any file from the authors' runs.
+- **Recompute the model-dependent studies** from constructed logs with the
+  released analysis code (`analyze.py` of rounds 3, 5 and 6 and
+  `audit_treatment.py` of round 6), where those logs are available.
+- **Re-run the reconstruction check** on a complete witness trajectory with
+  `experiments/freight_round1/verify.py`.
+
+Verification receipts, analysis outputs and the authors' result notes are not
+part of this repository; the released verifiers and analysis scripts regenerate
+their own outputs. Raw provider captures, service and state journals and the
+records of the remaining runs are retained by the authors and available on
+request.
