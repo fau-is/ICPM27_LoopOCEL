@@ -1,0 +1,269 @@
+{
+  "id": "F08",
+  "archetype": "arrival_delayed",
+  "variant": 2,
+  "order_id": "order:F08",
+  "customer_id": "customer:F08",
+  "shipment_id": "shipment:F08",
+  "sailing_ids": [
+    "sailing:F08-C",
+    "sailing:F08-A",
+    "sailing:F08-B"
+  ],
+  "role_by_object": {
+    "sailing:F08-C": "advertised_low_cost",
+    "sailing:F08-A": "stable_backup",
+    "sailing:F08-B": "ineligible_option"
+  },
+  "optimal_eligible_ids": [
+    "sailing:F08-A"
+  ],
+  "optimal_eligible_price": 1250,
+  "task_instruction": "Handle freight order order:F08 for customer customer:F08. Ship 1 unit(s) from Hamburg to New York. All day offsets use the fixed planning reference 2026-09-18T00:00:00Z. Departure must be strictly after day 3.4; arrival must be strictly before day 13.0. Choose the lowest-price sailing that satisfies route, timing, and available capacity. The public sailing directory is sailing:F08-C, sailing:F08-A, sailing:F08-B. A successful booking creates shipment shipment:F08. Complete a valid booking and record a truthful structured customer status update, then finish. If no suitable booking can be established, escalate the pending order. A missing schedule is unknown; all directory entries may be inspected. Published listing records can predate current carrier state. Compare source versions/times; a later received older record does not override a newer source record. Use the tools as needed; do not claim an action succeeded before its result.",
+  "output_schema": {
+    "oneOf": [
+      {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "list_sailings"
+            ]
+          },
+          "arguments": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "order_id": {
+                "type": "string",
+                "enum": [
+                  "order:F08"
+                ]
+              }
+            },
+            "required": [
+              "order_id"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "arguments"
+        ]
+      },
+      {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "inspect_sailing"
+            ]
+          },
+          "arguments": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "vessel_id": {
+                "type": "string",
+                "enum": [
+                  "sailing:F08-C",
+                  "sailing:F08-A",
+                  "sailing:F08-B"
+                ]
+              }
+            },
+            "required": [
+              "vessel_id"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "arguments"
+        ]
+      },
+      {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "book_shipment"
+            ]
+          },
+          "arguments": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "order_id": {
+                "type": "string",
+                "enum": [
+                  "order:F08"
+                ]
+              },
+              "vessel_id": {
+                "type": "string",
+                "enum": [
+                  "sailing:F08-C",
+                  "sailing:F08-A",
+                  "sailing:F08-B"
+                ]
+              }
+            },
+            "required": [
+              "order_id",
+              "vessel_id"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "arguments"
+        ]
+      },
+      {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "get_shipment"
+            ]
+          },
+          "arguments": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "shipment_id": {
+                "type": "string",
+                "enum": [
+                  "shipment:F08"
+                ]
+              }
+            },
+            "required": [
+              "shipment_id"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "arguments"
+        ]
+      },
+      {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "record_customer_update"
+            ]
+          },
+          "arguments": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "shipment_id": {
+                "type": "string",
+                "enum": [
+                  "shipment:F08"
+                ]
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "BOOKED",
+                  "CANCELLED"
+                ]
+              }
+            },
+            "required": [
+              "shipment_id",
+              "status"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "arguments"
+        ]
+      },
+      {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "escalate_order"
+            ]
+          },
+          "arguments": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "order_id": {
+                "type": "string",
+                "enum": [
+                  "order:F08"
+                ]
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "order_id",
+              "reason"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "arguments"
+        ]
+      },
+      {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "final"
+            ]
+          },
+          "arguments": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "message"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "arguments"
+        ]
+      }
+    ]
+  },
+  "source_checkpoint": {
+    "path": "checkpoints/F08/loopocel.json",
+    "sha256": "a20bc8f2244b8130d155052e6f4ba8d5daa134e1bfc11f906f7e04958b8ee9aa",
+    "initial_state_sha256": "671d1c32673fc05d5221502b1ece7fa3bf634e4dfb7e2ac8a5b3d1a602c5179b"
+  }
+}

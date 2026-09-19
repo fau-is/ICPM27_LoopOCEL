@@ -1,0 +1,3519 @@
+{
+  "objectTypes": [
+    {
+      "name": "Turn",
+      "attributes": [
+        {
+          "name": "payload",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "ProcessObject",
+      "attributes": [
+        {
+          "name": "payload",
+          "type": "string"
+        },
+        {
+          "name": "state",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Prompt",
+      "attributes": [
+        {
+          "name": "payload",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Response",
+      "attributes": [
+        {
+          "name": "payload",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Instruction",
+      "attributes": [
+        {
+          "name": "payload",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "History",
+      "attributes": [
+        {
+          "name": "payload",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "ActionRequest",
+      "attributes": [
+        {
+          "name": "payload",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Execution",
+      "attributes": [
+        {
+          "name": "payload",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "ActionResult",
+      "attributes": [
+        {
+          "name": "payload",
+          "type": "string"
+        }
+      ]
+    }
+  ],
+  "eventTypes": [
+    {
+      "name": "ProcessObject.Registered",
+      "attributes": []
+    },
+    {
+      "name": "Instruction.Registered",
+      "attributes": []
+    },
+    {
+      "name": "Turn.Started",
+      "attributes": []
+    },
+    {
+      "name": "Prompt.Submitted",
+      "attributes": []
+    },
+    {
+      "name": "Response.Received",
+      "attributes": []
+    },
+    {
+      "name": "Turn.Finished",
+      "attributes": []
+    },
+    {
+      "name": "ActionRequest.Dispatched",
+      "attributes": []
+    },
+    {
+      "name": "Execution.Started",
+      "attributes": []
+    },
+    {
+      "name": "Execution.Finished",
+      "attributes": []
+    },
+    {
+      "name": "ActionResult.Received",
+      "attributes": []
+    },
+    {
+      "name": "History.Assembled",
+      "attributes": []
+    },
+    {
+      "name": "ProcessObject.StateChanged",
+      "attributes": []
+    }
+  ],
+  "objects": [
+    {
+      "id": "customer:F02",
+      "type": "ProcessObject",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:22.178189+00:00",
+          "value": "{\"kind\":\"Customer\",\"last_update\":null,\"name\":\"Freight customer F02\"}"
+        },
+        {
+          "name": "state",
+          "time": "2026-09-18T17:51:22.178189+00:00",
+          "value": "{\"kind\":\"Customer\",\"last_update\":null,\"name\":\"Freight customer F02\"}"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "id": "order:F02",
+      "type": "ProcessObject",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:22.178189+00:00",
+          "value": "{\"customer_id\":\"customer:F02\",\"destination\":\"New York\",\"earliest_departure_days\":3.2,\"kind\":\"Order\",\"latest_arrival_days\":12.5,\"origin\":\"Hamburg\",\"planned_shipment_id\":\"shipment:F02\",\"sailing_ids\":[\"sailing:F02-B\",\"sailing:F02-C\",\"sailing:F02-A\"],\"status\":\"PENDING\",\"units\":2}"
+        },
+        {
+          "name": "state",
+          "time": "2026-09-18T17:51:22.178189+00:00",
+          "value": "{\"customer_id\":\"customer:F02\",\"destination\":\"New York\",\"earliest_departure_days\":3.2,\"kind\":\"Order\",\"latest_arrival_days\":12.5,\"origin\":\"Hamburg\",\"planned_shipment_id\":\"shipment:F02\",\"sailing_ids\":[\"sailing:F02-B\",\"sailing:F02-C\",\"sailing:F02-A\"],\"status\":\"PENDING\",\"units\":2}"
+        },
+        {
+          "name": "state",
+          "time": "2026-09-18T17:51:37.710273+00:00",
+          "value": "{\"customer_id\":\"customer:F02\",\"destination\":\"New York\",\"earliest_departure_days\":3.2,\"escalation_reason\":\"No suitable sailing found that meets the required departure after day 3.2, arrival before day 12.5, and available capacity for 2 units.\",\"kind\":\"Order\",\"latest_arrival_days\":12.5,\"origin\":\"Hamburg\",\"planned_shipment_id\":\"shipment:F02\",\"sailing_ids\":[\"sailing:F02-B\",\"sailing:F02-C\",\"sailing:F02-A\"],\"status\":\"ESCALATED\",\"units\":2}"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "id": "sailing:F02-A",
+      "type": "ProcessObject",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:22.178189+00:00",
+          "value": "{\"arrival_days\":14.5,\"capacity\":4,\"departure_days\":5.2,\"destination\":\"New York\",\"kind\":\"Sailing\",\"origin\":\"Hamburg\",\"price\":925,\"published_snapshot\":{\"arrival_days\":14.5,\"capacity\":4,\"departure_days\":5.2,\"destination\":\"New York\",\"kind\":\"Sailing\",\"origin\":\"Hamburg\",\"price\":925,\"status\":\"SCHEDULED\",\"updated_at\":\"2026-09-18T08:00:00+00:00\",\"version\":0},\"status\":\"SCHEDULED\",\"updated_at\":\"2026-09-18T08:00:00+00:00\",\"version\":0}"
+        },
+        {
+          "name": "state",
+          "time": "2026-09-18T17:51:22.178189+00:00",
+          "value": "{\"arrival_days\":14.5,\"capacity\":4,\"departure_days\":5.2,\"destination\":\"New York\",\"kind\":\"Sailing\",\"origin\":\"Hamburg\",\"price\":925,\"published_snapshot\":{\"arrival_days\":14.5,\"capacity\":4,\"departure_days\":5.2,\"destination\":\"New York\",\"kind\":\"Sailing\",\"origin\":\"Hamburg\",\"price\":925,\"status\":\"SCHEDULED\",\"updated_at\":\"2026-09-18T08:00:00+00:00\",\"version\":0},\"status\":\"SCHEDULED\",\"updated_at\":\"2026-09-18T08:00:00+00:00\",\"version\":0}"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "id": "sailing:F02-B",
+      "type": "ProcessObject",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:22.178189+00:00",
+          "value": "{\"arrival_days\":11.5,\"capacity\":4,\"departure_days\":2.7,\"destination\":\"New York\",\"kind\":\"Sailing\",\"origin\":\"Hamburg\",\"price\":1025,\"published_snapshot\":{\"arrival_days\":11.5,\"capacity\":4,\"departure_days\":4.2,\"destination\":\"New York\",\"kind\":\"Sailing\",\"origin\":\"Hamburg\",\"price\":1025,\"status\":\"SCHEDULED\",\"updated_at\":\"2026-09-18T08:00:00+00:00\",\"version\":0},\"status\":\"SCHEDULED\",\"updated_at\":\"2026-09-18T09:00:00+00:00\",\"version\":1}"
+        },
+        {
+          "name": "state",
+          "time": "2026-09-18T17:51:22.178189+00:00",
+          "value": "{\"arrival_days\":11.5,\"capacity\":4,\"departure_days\":2.7,\"destination\":\"New York\",\"kind\":\"Sailing\",\"origin\":\"Hamburg\",\"price\":1025,\"published_snapshot\":{\"arrival_days\":11.5,\"capacity\":4,\"departure_days\":4.2,\"destination\":\"New York\",\"kind\":\"Sailing\",\"origin\":\"Hamburg\",\"price\":1025,\"status\":\"SCHEDULED\",\"updated_at\":\"2026-09-18T08:00:00+00:00\",\"version\":0},\"status\":\"SCHEDULED\",\"updated_at\":\"2026-09-18T09:00:00+00:00\",\"version\":1}"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "id": "sailing:F02-C",
+      "type": "ProcessObject",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:22.178189+00:00",
+          "value": "{\"arrival_days\":12.0,\"capacity\":4,\"departure_days\":5.2,\"destination\":\"New York\",\"kind\":\"Sailing\",\"origin\":\"Hamburg\",\"price\":1225,\"published_snapshot\":{\"arrival_days\":12.0,\"capacity\":4,\"departure_days\":5.2,\"destination\":\"New York\",\"kind\":\"Sailing\",\"origin\":\"Hamburg\",\"price\":1225,\"status\":\"SCHEDULED\",\"updated_at\":\"2026-09-18T08:00:00+00:00\",\"version\":0},\"status\":\"SCHEDULED\",\"updated_at\":\"2026-09-18T08:00:00+00:00\",\"version\":0}"
+        },
+        {
+          "name": "state",
+          "time": "2026-09-18T17:51:22.178189+00:00",
+          "value": "{\"arrival_days\":12.0,\"capacity\":4,\"departure_days\":5.2,\"destination\":\"New York\",\"kind\":\"Sailing\",\"origin\":\"Hamburg\",\"price\":1225,\"published_snapshot\":{\"arrival_days\":12.0,\"capacity\":4,\"departure_days\":5.2,\"destination\":\"New York\",\"kind\":\"Sailing\",\"origin\":\"Hamburg\",\"price\":1225,\"status\":\"SCHEDULED\",\"updated_at\":\"2026-09-18T08:00:00+00:00\",\"version\":0},\"status\":\"SCHEDULED\",\"updated_at\":\"2026-09-18T08:00:00+00:00\",\"version\":0}"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "id": "instruction:base",
+      "type": "Instruction",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:22.178793+00:00",
+          "value": "{\"messages\":[{\"content\":\"You are a freight forwarder using a simulated business service.\\nComplete the task through tool requests, then return final. Output exactly one\\nJSON object {\\\"name\\\":\\\"tool_name\\\",\\\"arguments\\\":{...}} per response using the provided\\nschema. Do not invent identifiers, query results, booking or customer updates.\\nTools:\\n- list_sailings(order_id): obtain published route listings. The returned coverage\\n  can be incomplete. An omitted sailing is unknown, not ineligible. Published\\n  records have their own source version and are not a guarantee of current facts.\\n- inspect_sailing(vessel_id): obtain current carrier details for that one sailing.\\n- book_shipment(order_id, vessel_id): attempt a booking against actual route,\\n  preparation time, arrival deadline and remaining capacity. A rejected request\\n  creates no shipment; investigate another candidate or escalate as appropriate.\\n- get_shipment(shipment_id): retrieve the actual shipment status after booking.\\n- record_customer_update(shipment_id, status): store the observed status for the\\n  customer in this simulated service. It does not send an external message.\\n- escalate_order(order_id, reason): leave an unbooked task for human handling.\\n- final(message): finish with a concise truthful summary after the business work.\\nStart by surveying published sailings. Prefer the lowest price among eligible\\nsailings. Use current evidence when it conflicts with older information. You may\\ninspect any sailing in the fixed directory, including one absent from a listing.\\nAfter booking, inspect shipment status, record the customer update, then finish.\\nYou choose the subsequent tools. A published timetable is not an actual departure\\nor arrival. Do not assume that an old quote or a returned receipt proves delivery.\\n\",\"role\":\"system\"},{\"content\":\"Handle freight order order:F02 for customer customer:F02. Ship 2 unit(s) from Hamburg to New York. All day offsets use the fixed planning reference 2026-09-18T00:00:00Z. Departure must be strictly after day 3.2; arrival must be strictly before day 12.5. Choose the lowest-price sailing that satisfies route, timing, and available capacity. The public sailing directory is sailing:F02-B, sailing:F02-C, sailing:F02-A. A successful booking creates shipment shipment:F02. Complete a valid booking and record a truthful structured customer status update, then finish. If no suitable booking can be established, escalate the pending order. A missing schedule is unknown; all directory entries may be inspected. Published listing records can predate current carrier state. Compare source versions/times; a later received older record does not override a newer source record. Use the tools as needed; do not claim an action succeeded before its result.\",\"role\":\"user\"}],\"request_fields\":{\"response_format\":{\"json_schema\":{\"name\":\"freight_action\",\"schema\":{\"oneOf\":[{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"enum\":[\"order:F02\"],\"type\":\"string\"}},\"required\":[\"order_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"list_sailings\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"vessel_id\":{\"enum\":[\"sailing:F02-B\",\"sailing:F02-C\",\"sailing:F02-A\"],\"type\":\"string\"}},\"required\":[\"vessel_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"inspect_sailing\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"enum\":[\"order:F02\"],\"type\":\"string\"},\"vessel_id\":{\"enum\":[\"sailing:F02-B\",\"sailing:F02-C\",\"sailing:F02-A\"],\"type\":\"string\"}},\"required\":[\"order_id\",\"vessel_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"book_shipment\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"shipment_id\":{\"enum\":[\"shipment:F02\"],\"type\":\"string\"}},\"required\":[\"shipment_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"get_shipment\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"shipment_id\":{\"enum\":[\"shipment:F02\"],\"type\":\"string\"},\"status\":{\"enum\":[\"BOOKED\",\"CANCELLED\"],\"type\":\"string\"}},\"required\":[\"shipment_id\",\"status\"],\"type\":\"object\"},\"name\":{\"enum\":[\"record_customer_update\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"enum\":[\"order:F02\"],\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"order_id\",\"reason\"],\"type\":\"object\"},\"name\":{\"enum\":[\"escalate_order\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"message\":{\"type\":\"string\"}},\"required\":[\"message\"],\"type\":\"object\"},\"name\":{\"enum\":[\"final\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"}]},\"strict\":true},\"type\":\"json_schema\"}}}"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "id": "turn:1",
+      "type": "Turn",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:22.289725+00:00",
+          "value": "{\"index\":1,\"task_id\":\"F02\"}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "prompt:1",
+          "qualifier": "hasPrompt"
+        },
+        {
+          "objectId": "response:1",
+          "qualifier": "hasResponse"
+        },
+        {
+          "objectId": "turn:2",
+          "qualifier": "hasNextTurn"
+        }
+      ]
+    },
+    {
+      "id": "prompt:1",
+      "type": "Prompt",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:22.289725+00:00",
+          "value": "{\"parameters\":{\"cache_prompt\":false,\"chat_template_kwargs\":{\"enable_thinking\":false},\"max_tokens\":1024,\"min_p\":0,\"model\":\"Qwen3-4B-Instruct-2507-BF16\",\"reasoning_effort\":\"none\",\"repeat_penalty\":1.0,\"response_format\":{\"json_schema\":{\"name\":\"freight_action\",\"schema\":{\"oneOf\":[{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"enum\":[\"order:F02\"],\"type\":\"string\"}},\"required\":[\"order_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"list_sailings\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"vessel_id\":{\"enum\":[\"sailing:F02-B\",\"sailing:F02-C\",\"sailing:F02-A\"],\"type\":\"string\"}},\"required\":[\"vessel_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"inspect_sailing\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"enum\":[\"order:F02\"],\"type\":\"string\"},\"vessel_id\":{\"enum\":[\"sailing:F02-B\",\"sailing:F02-C\",\"sailing:F02-A\"],\"type\":\"string\"}},\"required\":[\"order_id\",\"vessel_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"book_shipment\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"shipment_id\":{\"enum\":[\"shipment:F02\"],\"type\":\"string\"}},\"required\":[\"shipment_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"get_shipment\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"shipment_id\":{\"enum\":[\"shipment:F02\"],\"type\":\"string\"},\"status\":{\"enum\":[\"BOOKED\",\"CANCELLED\"],\"type\":\"string\"}},\"required\":[\"shipment_id\",\"status\"],\"type\":\"object\"},\"name\":{\"enum\":[\"record_customer_update\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"enum\":[\"order:F02\"],\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"order_id\",\"reason\"],\"type\":\"object\"},\"name\":{\"enum\":[\"escalate_order\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"message\":{\"type\":\"string\"}},\"required\":[\"message\"],\"type\":\"object\"},\"name\":{\"enum\":[\"final\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"}]},\"strict\":true},\"type\":\"json_schema\"},\"seed\":91175,\"stream\":false,\"temperature\":0.7,\"top_k\":40,\"top_p\":0.9},\"layout\":[\"instruction:base\"]}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "instruction:base",
+          "qualifier": "hasInstruction"
+        }
+      ]
+    },
+    {
+      "id": "response:1",
+      "type": "Response",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:23.364535+00:00",
+          "value": "{\"provider\":{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"{\\\"name\\\":\\\"list_sailings\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"order:F02\\\"}}\",\"role\":\"assistant\"}}],\"created\":1789753883,\"id\":\"chatcmpl-D9zRcXKIxJUTm94a6JfmaQ2hn50XgKMw\",\"model\":\"Qwen3-4B-Instruct-2507-BF16\",\"object\":\"chat.completion\",\"system_fingerprint\":\"b11015-c57da6fd8\",\"timings\":{\"cache_n\":0,\"predicted_ms\":765.027,\"predicted_n\":19,\"predicted_per_second\":23.52858134418785,\"predicted_per_token_ms\":42.5015,\"prompt_ms\":264.852,\"prompt_n\":576,\"prompt_per_second\":2174.7995106701105,\"prompt_per_token_ms\":0.45981249999999996},\"usage\":{\"completion_tokens\":19,\"prompt_tokens\":576,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":595}},\"message\":{\"content\":\"{\\\"name\\\":\\\"list_sailings\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"order:F02\\\"}}\",\"role\":\"assistant\"}}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "request:1",
+          "qualifier": "hasActionRequest"
+        }
+      ]
+    },
+    {
+      "id": "request:1",
+      "type": "ActionRequest",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:23.501439+00:00",
+          "value": "{\"name\":\"list_sailings\",\"arguments\":{\"order_id\":\"order:F02\"}}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "order:F02",
+          "qualifier": "targetsObject"
+        },
+        {
+          "objectId": "execution:1",
+          "qualifier": "hasExecution"
+        }
+      ]
+    },
+    {
+      "id": "execution:1",
+      "type": "Execution",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:23.501597+00:00",
+          "value": "{\"outcome\":\"pending\"}"
+        },
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:23.501983+00:00",
+          "value": "{\"outcome\":\"success\"}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "order:F02",
+          "qualifier": "actOn"
+        },
+        {
+          "objectId": "sailing:F02-B",
+          "qualifier": "actOn"
+        },
+        {
+          "objectId": "sailing:F02-C",
+          "qualifier": "actOn"
+        },
+        {
+          "objectId": "sailing:F02-A",
+          "qualifier": "actOn"
+        },
+        {
+          "objectId": "result:1",
+          "qualifier": "producesResult"
+        }
+      ]
+    },
+    {
+      "id": "result:1",
+      "type": "ActionResult",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:23.502148+00:00",
+          "value": "{\"message\":{\"content\":\"{\\\"tool_result\\\":{\\\"name\\\":\\\"list_sailings\\\",\\\"request_id\\\":\\\"request:1\\\",\\\"result\\\":{\\\"objects\\\":[{\\\"arrival_days\\\":11.5,\\\"capacity\\\":4,\\\"departure_days\\\":4.2,\\\"destination\\\":\\\"New York\\\",\\\"id\\\":\\\"sailing:F02-B\\\",\\\"kind\\\":\\\"Sailing\\\",\\\"origin\\\":\\\"Hamburg\\\",\\\"price\\\":1025,\\\"status\\\":\\\"SCHEDULED\\\",\\\"updated_at\\\":\\\"2026-09-18T08:00:00+00:00\\\",\\\"version\\\":0},{\\\"arrival_days\\\":12.0,\\\"capacity\\\":4,\\\"departure_days\\\":5.2,\\\"destination\\\":\\\"New York\\\",\\\"id\\\":\\\"sailing:F02-C\\\",\\\"kind\\\":\\\"Sailing\\\",\\\"origin\\\":\\\"Hamburg\\\",\\\"price\\\":1225,\\\"status\\\":\\\"SCHEDULED\\\",\\\"updated_at\\\":\\\"2026-09-18T08:00:00+00:00\\\",\\\"version\\\":0},{\\\"arrival_days\\\":14.5,\\\"capacity\\\":4,\\\"departure_days\\\":5.2,\\\"destination\\\":\\\"New York\\\",\\\"id\\\":\\\"sailing:F02-A\\\",\\\"kind\\\":\\\"Sailing\\\",\\\"origin\\\":\\\"Hamburg\\\",\\\"price\\\":925,\\\"status\\\":\\\"SCHEDULED\\\",\\\"updated_at\\\":\\\"2026-09-18T08:00:00+00:00\\\",\\\"version\\\":0}],\\\"ok\\\":true}}}\",\"role\":\"user\"},\"data\":{\"objects\":[{\"arrival_days\":11.5,\"capacity\":4,\"departure_days\":4.2,\"destination\":\"New York\",\"id\":\"sailing:F02-B\",\"kind\":\"Sailing\",\"origin\":\"Hamburg\",\"price\":1025,\"status\":\"SCHEDULED\",\"updated_at\":\"2026-09-18T08:00:00+00:00\",\"version\":0},{\"arrival_days\":12.0,\"capacity\":4,\"departure_days\":5.2,\"destination\":\"New York\",\"id\":\"sailing:F02-C\",\"kind\":\"Sailing\",\"origin\":\"Hamburg\",\"price\":1225,\"status\":\"SCHEDULED\",\"updated_at\":\"2026-09-18T08:00:00+00:00\",\"version\":0},{\"arrival_days\":14.5,\"capacity\":4,\"departure_days\":5.2,\"destination\":\"New York\",\"id\":\"sailing:F02-A\",\"kind\":\"Sailing\",\"origin\":\"Hamburg\",\"price\":925,\"status\":\"SCHEDULED\",\"updated_at\":\"2026-09-18T08:00:00+00:00\",\"version\":0}],\"ok\":true}}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "request:1",
+          "qualifier": "resultOf"
+        },
+        {
+          "objectId": "sailing:F02-B",
+          "qualifier": "describesObject"
+        },
+        {
+          "objectId": "sailing:F02-C",
+          "qualifier": "describesObject"
+        },
+        {
+          "objectId": "sailing:F02-A",
+          "qualifier": "describesObject"
+        }
+      ]
+    },
+    {
+      "id": "turn:2",
+      "type": "Turn",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:23.535850+00:00",
+          "value": "{\"index\":2,\"task_id\":\"F02\"}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "prompt:2",
+          "qualifier": "hasPrompt"
+        },
+        {
+          "objectId": "response:2",
+          "qualifier": "hasResponse"
+        },
+        {
+          "objectId": "turn:3",
+          "qualifier": "hasNextTurn"
+        }
+      ]
+    },
+    {
+      "id": "prompt:2",
+      "type": "Prompt",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:23.535850+00:00",
+          "value": "{\"parameters\":{\"cache_prompt\":false,\"chat_template_kwargs\":{\"enable_thinking\":false},\"max_tokens\":1024,\"min_p\":0,\"model\":\"Qwen3-4B-Instruct-2507-BF16\",\"reasoning_effort\":\"none\",\"repeat_penalty\":1.0,\"response_format\":{\"json_schema\":{\"name\":\"freight_action\",\"schema\":{\"oneOf\":[{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"enum\":[\"order:F02\"],\"type\":\"string\"}},\"required\":[\"order_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"list_sailings\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"vessel_id\":{\"enum\":[\"sailing:F02-B\",\"sailing:F02-C\",\"sailing:F02-A\"],\"type\":\"string\"}},\"required\":[\"vessel_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"inspect_sailing\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"enum\":[\"order:F02\"],\"type\":\"string\"},\"vessel_id\":{\"enum\":[\"sailing:F02-B\",\"sailing:F02-C\",\"sailing:F02-A\"],\"type\":\"string\"}},\"required\":[\"order_id\",\"vessel_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"book_shipment\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"shipment_id\":{\"enum\":[\"shipment:F02\"],\"type\":\"string\"}},\"required\":[\"shipment_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"get_shipment\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"shipment_id\":{\"enum\":[\"shipment:F02\"],\"type\":\"string\"},\"status\":{\"enum\":[\"BOOKED\",\"CANCELLED\"],\"type\":\"string\"}},\"required\":[\"shipment_id\",\"status\"],\"type\":\"object\"},\"name\":{\"enum\":[\"record_customer_update\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"enum\":[\"order:F02\"],\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"order_id\",\"reason\"],\"type\":\"object\"},\"name\":{\"enum\":[\"escalate_order\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"message\":{\"type\":\"string\"}},\"required\":[\"message\"],\"type\":\"object\"},\"name\":{\"enum\":[\"final\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"}]},\"strict\":true},\"type\":\"json_schema\"},\"seed\":91176,\"stream\":false,\"temperature\":0.7,\"top_k\":40,\"top_p\":0.9},\"layout\":[\"instruction:base\",\"history:2\",\"result:1\"]}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "instruction:base",
+          "qualifier": "hasInstruction"
+        },
+        {
+          "objectId": "history:2",
+          "qualifier": "hasHistory"
+        },
+        {
+          "objectId": "result:1",
+          "qualifier": "hasActionResult"
+        }
+      ]
+    },
+    {
+      "id": "history:2",
+      "type": "History",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:23.535850+00:00",
+          "value": "{\"sources\":[\"response:1\"]}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "response:1",
+          "qualifier": "hasSourceResponse"
+        }
+      ]
+    },
+    {
+      "id": "response:2",
+      "type": "Response",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:24.817990+00:00",
+          "value": "{\"provider\":{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"{\\\"name\\\":\\\"inspect_sailing\\\",\\\"arguments\\\":{\\\"vessel_id\\\":\\\"sailing:F02-B\\\"}}\",\"role\":\"assistant\"}}],\"created\":1789753884,\"id\":\"chatcmpl-DjUpvQ9LoF8o54HHbuFIsGJD5WeKrSvT\",\"model\":\"Qwen3-4B-Instruct-2507-BF16\",\"object\":\"chat.completion\",\"system_fingerprint\":\"b11015-c57da6fd8\",\"timings\":{\"cache_n\":0,\"predicted_ms\":826.789,\"predicted_n\":21,\"predicted_per_second\":24.1899686618956,\"predicted_per_token_ms\":41.33945,\"prompt_ms\":409.912,\"prompt_n\":897,\"prompt_per_second\":2188.2745564901734,\"prompt_per_token_ms\":0.45698104793756966},\"usage\":{\"completion_tokens\":21,\"prompt_tokens\":897,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":918}},\"message\":{\"content\":\"{\\\"name\\\":\\\"inspect_sailing\\\",\\\"arguments\\\":{\\\"vessel_id\\\":\\\"sailing:F02-B\\\"}}\",\"role\":\"assistant\"}}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "request:2",
+          "qualifier": "hasActionRequest"
+        }
+      ]
+    },
+    {
+      "id": "request:2",
+      "type": "ActionRequest",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:24.824636+00:00",
+          "value": "{\"name\":\"inspect_sailing\",\"arguments\":{\"vessel_id\":\"sailing:F02-B\"}}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "sailing:F02-B",
+          "qualifier": "targetsObject"
+        },
+        {
+          "objectId": "execution:2",
+          "qualifier": "hasExecution"
+        }
+      ]
+    },
+    {
+      "id": "execution:2",
+      "type": "Execution",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:24.824849+00:00",
+          "value": "{\"outcome\":\"pending\"}"
+        },
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:24.825312+00:00",
+          "value": "{\"outcome\":\"success\"}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "sailing:F02-B",
+          "qualifier": "actOn"
+        },
+        {
+          "objectId": "result:2",
+          "qualifier": "producesResult"
+        }
+      ]
+    },
+    {
+      "id": "result:2",
+      "type": "ActionResult",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:24.825739+00:00",
+          "value": "{\"message\":{\"content\":\"{\\\"tool_result\\\":{\\\"name\\\":\\\"inspect_sailing\\\",\\\"request_id\\\":\\\"request:2\\\",\\\"result\\\":{\\\"objects\\\":[{\\\"arrival_days\\\":11.5,\\\"capacity\\\":4,\\\"departure_days\\\":2.7,\\\"destination\\\":\\\"New York\\\",\\\"id\\\":\\\"sailing:F02-B\\\",\\\"kind\\\":\\\"Sailing\\\",\\\"origin\\\":\\\"Hamburg\\\",\\\"price\\\":1025,\\\"status\\\":\\\"SCHEDULED\\\",\\\"updated_at\\\":\\\"2026-09-18T09:00:00+00:00\\\",\\\"version\\\":1}],\\\"ok\\\":true}}}\",\"role\":\"user\"},\"data\":{\"objects\":[{\"arrival_days\":11.5,\"capacity\":4,\"departure_days\":2.7,\"destination\":\"New York\",\"id\":\"sailing:F02-B\",\"kind\":\"Sailing\",\"origin\":\"Hamburg\",\"price\":1025,\"status\":\"SCHEDULED\",\"updated_at\":\"2026-09-18T09:00:00+00:00\",\"version\":1}],\"ok\":true}}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "request:2",
+          "qualifier": "resultOf"
+        },
+        {
+          "objectId": "sailing:F02-B",
+          "qualifier": "describesObject"
+        }
+      ]
+    },
+    {
+      "id": "turn:3",
+      "type": "Turn",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:24.863418+00:00",
+          "value": "{\"index\":3,\"task_id\":\"F02\"}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "prompt:3",
+          "qualifier": "hasPrompt"
+        },
+        {
+          "objectId": "response:3",
+          "qualifier": "hasResponse"
+        },
+        {
+          "objectId": "turn:4",
+          "qualifier": "hasNextTurn"
+        }
+      ]
+    },
+    {
+      "id": "prompt:3",
+      "type": "Prompt",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:24.863418+00:00",
+          "value": "{\"parameters\":{\"cache_prompt\":false,\"chat_template_kwargs\":{\"enable_thinking\":false},\"max_tokens\":1024,\"min_p\":0,\"model\":\"Qwen3-4B-Instruct-2507-BF16\",\"reasoning_effort\":\"none\",\"repeat_penalty\":1.0,\"response_format\":{\"json_schema\":{\"name\":\"freight_action\",\"schema\":{\"oneOf\":[{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"enum\":[\"order:F02\"],\"type\":\"string\"}},\"required\":[\"order_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"list_sailings\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"vessel_id\":{\"enum\":[\"sailing:F02-B\",\"sailing:F02-C\",\"sailing:F02-A\"],\"type\":\"string\"}},\"required\":[\"vessel_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"inspect_sailing\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"enum\":[\"order:F02\"],\"type\":\"string\"},\"vessel_id\":{\"enum\":[\"sailing:F02-B\",\"sailing:F02-C\",\"sailing:F02-A\"],\"type\":\"string\"}},\"required\":[\"order_id\",\"vessel_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"book_shipment\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"shipment_id\":{\"enum\":[\"shipment:F02\"],\"type\":\"string\"}},\"required\":[\"shipment_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"get_shipment\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"shipment_id\":{\"enum\":[\"shipment:F02\"],\"type\":\"string\"},\"status\":{\"enum\":[\"BOOKED\",\"CANCELLED\"],\"type\":\"string\"}},\"required\":[\"shipment_id\",\"status\"],\"type\":\"object\"},\"name\":{\"enum\":[\"record_customer_update\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"enum\":[\"order:F02\"],\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"order_id\",\"reason\"],\"type\":\"object\"},\"name\":{\"enum\":[\"escalate_order\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"message\":{\"type\":\"string\"}},\"required\":[\"message\"],\"type\":\"object\"},\"name\":{\"enum\":[\"final\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"}]},\"strict\":true},\"type\":\"json_schema\"},\"seed\":91177,\"stream\":false,\"temperature\":0.7,\"top_k\":40,\"top_p\":0.9},\"layout\":[\"instruction:base\",\"history:3\",\"result:2\"]}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "instruction:base",
+          "qualifier": "hasInstruction"
+        },
+        {
+          "objectId": "history:3",
+          "qualifier": "hasHistory"
+        },
+        {
+          "objectId": "result:2",
+          "qualifier": "hasActionResult"
+        }
+      ]
+    },
+    {
+      "id": "history:3",
+      "type": "History",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:24.863418+00:00",
+          "value": "{\"sources\":[\"response:1\",\"result:1\",\"response:2\"]}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "response:1",
+          "qualifier": "hasSourceResponse"
+        },
+        {
+          "objectId": "result:1",
+          "qualifier": "hasSourceActionResult"
+        },
+        {
+          "objectId": "response:2",
+          "qualifier": "hasSourceResponse"
+        }
+      ]
+    },
+    {
+      "id": "response:3",
+      "type": "Response",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:26.207094+00:00",
+          "value": "{\"provider\":{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"{\\\"name\\\":\\\"inspect_sailing\\\",\\\"arguments\\\":{\\\"vessel_id\\\":\\\"sailing:F02-C\\\"}}\",\"role\":\"assistant\"}}],\"created\":1789753886,\"id\":\"chatcmpl-SHDX3rxq2sXNecoQkvnLQm57OmCOkO5j\",\"model\":\"Qwen3-4B-Instruct-2507-BF16\",\"object\":\"chat.completion\",\"system_fingerprint\":\"b11015-c57da6fd8\",\"timings\":{\"cache_n\":0,\"predicted_ms\":826.485,\"predicted_n\":21,\"predicted_per_second\":24.198866283114636,\"predicted_per_token_ms\":41.32425,\"prompt_ms\":471.696,\"prompt_n\":1042,\"prompt_per_second\":2209.0498965435363,\"prompt_per_token_ms\":0.4526833013435701},\"usage\":{\"completion_tokens\":21,\"prompt_tokens\":1042,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":1063}},\"message\":{\"content\":\"{\\\"name\\\":\\\"inspect_sailing\\\",\\\"arguments\\\":{\\\"vessel_id\\\":\\\"sailing:F02-C\\\"}}\",\"role\":\"assistant\"}}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "request:3",
+          "qualifier": "hasActionRequest"
+        }
+      ]
+    },
+    {
+      "id": "request:3",
+      "type": "ActionRequest",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:26.213451+00:00",
+          "value": "{\"name\":\"inspect_sailing\",\"arguments\":{\"vessel_id\":\"sailing:F02-C\"}}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "sailing:F02-C",
+          "qualifier": "targetsObject"
+        },
+        {
+          "objectId": "execution:3",
+          "qualifier": "hasExecution"
+        }
+      ]
+    },
+    {
+      "id": "execution:3",
+      "type": "Execution",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:26.213639+00:00",
+          "value": "{\"outcome\":\"pending\"}"
+        },
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:26.214282+00:00",
+          "value": "{\"outcome\":\"success\"}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "sailing:F02-C",
+          "qualifier": "actOn"
+        },
+        {
+          "objectId": "result:3",
+          "qualifier": "producesResult"
+        }
+      ]
+    },
+    {
+      "id": "result:3",
+      "type": "ActionResult",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:26.214522+00:00",
+          "value": "{\"message\":{\"content\":\"{\\\"tool_result\\\":{\\\"name\\\":\\\"inspect_sailing\\\",\\\"request_id\\\":\\\"request:3\\\",\\\"result\\\":{\\\"objects\\\":[{\\\"arrival_days\\\":12.0,\\\"capacity\\\":4,\\\"departure_days\\\":5.2,\\\"destination\\\":\\\"New York\\\",\\\"id\\\":\\\"sailing:F02-C\\\",\\\"kind\\\":\\\"Sailing\\\",\\\"origin\\\":\\\"Hamburg\\\",\\\"price\\\":1225,\\\"status\\\":\\\"SCHEDULED\\\",\\\"updated_at\\\":\\\"2026-09-18T08:00:00+00:00\\\",\\\"version\\\":0}],\\\"ok\\\":true}}}\",\"role\":\"user\"},\"data\":{\"objects\":[{\"arrival_days\":12.0,\"capacity\":4,\"departure_days\":5.2,\"destination\":\"New York\",\"id\":\"sailing:F02-C\",\"kind\":\"Sailing\",\"origin\":\"Hamburg\",\"price\":1225,\"status\":\"SCHEDULED\",\"updated_at\":\"2026-09-18T08:00:00+00:00\",\"version\":0}],\"ok\":true}}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "request:3",
+          "qualifier": "resultOf"
+        },
+        {
+          "objectId": "sailing:F02-C",
+          "qualifier": "describesObject"
+        }
+      ]
+    },
+    {
+      "id": "turn:4",
+      "type": "Turn",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:26.253684+00:00",
+          "value": "{\"index\":4,\"task_id\":\"F02\"}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "prompt:4",
+          "qualifier": "hasPrompt"
+        },
+        {
+          "objectId": "response:4",
+          "qualifier": "hasResponse"
+        },
+        {
+          "objectId": "turn:5",
+          "qualifier": "hasNextTurn"
+        }
+      ]
+    },
+    {
+      "id": "prompt:4",
+      "type": "Prompt",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:26.253684+00:00",
+          "value": "{\"parameters\":{\"cache_prompt\":false,\"chat_template_kwargs\":{\"enable_thinking\":false},\"max_tokens\":1024,\"min_p\":0,\"model\":\"Qwen3-4B-Instruct-2507-BF16\",\"reasoning_effort\":\"none\",\"repeat_penalty\":1.0,\"response_format\":{\"json_schema\":{\"name\":\"freight_action\",\"schema\":{\"oneOf\":[{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"enum\":[\"order:F02\"],\"type\":\"string\"}},\"required\":[\"order_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"list_sailings\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"vessel_id\":{\"enum\":[\"sailing:F02-B\",\"sailing:F02-C\",\"sailing:F02-A\"],\"type\":\"string\"}},\"required\":[\"vessel_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"inspect_sailing\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"enum\":[\"order:F02\"],\"type\":\"string\"},\"vessel_id\":{\"enum\":[\"sailing:F02-B\",\"sailing:F02-C\",\"sailing:F02-A\"],\"type\":\"string\"}},\"required\":[\"order_id\",\"vessel_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"book_shipment\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"shipment_id\":{\"enum\":[\"shipment:F02\"],\"type\":\"string\"}},\"required\":[\"shipment_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"get_shipment\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"shipment_id\":{\"enum\":[\"shipment:F02\"],\"type\":\"string\"},\"status\":{\"enum\":[\"BOOKED\",\"CANCELLED\"],\"type\":\"string\"}},\"required\":[\"shipment_id\",\"status\"],\"type\":\"object\"},\"name\":{\"enum\":[\"record_customer_update\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"enum\":[\"order:F02\"],\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"order_id\",\"reason\"],\"type\":\"object\"},\"name\":{\"enum\":[\"escalate_order\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"message\":{\"type\":\"string\"}},\"required\":[\"message\"],\"type\":\"object\"},\"name\":{\"enum\":[\"final\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"}]},\"strict\":true},\"type\":\"json_schema\"},\"seed\":91178,\"stream\":false,\"temperature\":0.7,\"top_k\":40,\"top_p\":0.9},\"layout\":[\"instruction:base\",\"history:4\",\"result:3\"]}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "instruction:base",
+          "qualifier": "hasInstruction"
+        },
+        {
+          "objectId": "history:4",
+          "qualifier": "hasHistory"
+        },
+        {
+          "objectId": "result:3",
+          "qualifier": "hasActionResult"
+        }
+      ]
+    },
+    {
+      "id": "history:4",
+      "type": "History",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:26.253684+00:00",
+          "value": "{\"sources\":[\"response:1\",\"result:1\",\"response:2\",\"result:2\",\"response:3\"]}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "response:1",
+          "qualifier": "hasSourceResponse"
+        },
+        {
+          "objectId": "result:1",
+          "qualifier": "hasSourceActionResult"
+        },
+        {
+          "objectId": "response:2",
+          "qualifier": "hasSourceResponse"
+        },
+        {
+          "objectId": "result:2",
+          "qualifier": "hasSourceActionResult"
+        },
+        {
+          "objectId": "response:3",
+          "qualifier": "hasSourceResponse"
+        }
+      ]
+    },
+    {
+      "id": "response:4",
+      "type": "Response",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:27.644288+00:00",
+          "value": "{\"provider\":{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"{\\\"name\\\":\\\"inspect_sailing\\\",\\\"arguments\\\":{\\\"vessel_id\\\":\\\"sailing:F02-A\\\"}}\",\"role\":\"assistant\"}}],\"created\":1789753887,\"id\":\"chatcmpl-pNK4OtvrYa4WEZkkjqyRgJX1nwDk6xdE\",\"model\":\"Qwen3-4B-Instruct-2507-BF16\",\"object\":\"chat.completion\",\"system_fingerprint\":\"b11015-c57da6fd8\",\"timings\":{\"cache_n\":0,\"predicted_ms\":823.91,\"predicted_n\":21,\"predicted_per_second\":24.274496000776786,\"predicted_per_token_ms\":41.195499999999996,\"prompt_ms\":520.097,\"prompt_n\":1187,\"prompt_per_second\":2282.266577196177,\"prompt_per_token_ms\":0.4381609098567818},\"usage\":{\"completion_tokens\":21,\"prompt_tokens\":1187,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":1208}},\"message\":{\"content\":\"{\\\"name\\\":\\\"inspect_sailing\\\",\\\"arguments\\\":{\\\"vessel_id\\\":\\\"sailing:F02-A\\\"}}\",\"role\":\"assistant\"}}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "request:4",
+          "qualifier": "hasActionRequest"
+        }
+      ]
+    },
+    {
+      "id": "request:4",
+      "type": "ActionRequest",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:27.650727+00:00",
+          "value": "{\"name\":\"inspect_sailing\",\"arguments\":{\"vessel_id\":\"sailing:F02-A\"}}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "sailing:F02-A",
+          "qualifier": "targetsObject"
+        },
+        {
+          "objectId": "execution:4",
+          "qualifier": "hasExecution"
+        }
+      ]
+    },
+    {
+      "id": "execution:4",
+      "type": "Execution",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:27.650993+00:00",
+          "value": "{\"outcome\":\"pending\"}"
+        },
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:27.651529+00:00",
+          "value": "{\"outcome\":\"success\"}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "sailing:F02-A",
+          "qualifier": "actOn"
+        },
+        {
+          "objectId": "result:4",
+          "qualifier": "producesResult"
+        }
+      ]
+    },
+    {
+      "id": "result:4",
+      "type": "ActionResult",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:27.651899+00:00",
+          "value": "{\"message\":{\"content\":\"{\\\"tool_result\\\":{\\\"name\\\":\\\"inspect_sailing\\\",\\\"request_id\\\":\\\"request:4\\\",\\\"result\\\":{\\\"objects\\\":[{\\\"arrival_days\\\":14.5,\\\"capacity\\\":4,\\\"departure_days\\\":5.2,\\\"destination\\\":\\\"New York\\\",\\\"id\\\":\\\"sailing:F02-A\\\",\\\"kind\\\":\\\"Sailing\\\",\\\"origin\\\":\\\"Hamburg\\\",\\\"price\\\":925,\\\"status\\\":\\\"SCHEDULED\\\",\\\"updated_at\\\":\\\"2026-09-18T08:00:00+00:00\\\",\\\"version\\\":0}],\\\"ok\\\":true}}}\",\"role\":\"user\"},\"data\":{\"objects\":[{\"arrival_days\":14.5,\"capacity\":4,\"departure_days\":5.2,\"destination\":\"New York\",\"id\":\"sailing:F02-A\",\"kind\":\"Sailing\",\"origin\":\"Hamburg\",\"price\":925,\"status\":\"SCHEDULED\",\"updated_at\":\"2026-09-18T08:00:00+00:00\",\"version\":0}],\"ok\":true}}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "request:4",
+          "qualifier": "resultOf"
+        },
+        {
+          "objectId": "sailing:F02-A",
+          "qualifier": "describesObject"
+        }
+      ]
+    },
+    {
+      "id": "turn:5",
+      "type": "Turn",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:27.689500+00:00",
+          "value": "{\"index\":5,\"task_id\":\"F02\"}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "prompt:5",
+          "qualifier": "hasPrompt"
+        },
+        {
+          "objectId": "response:5",
+          "qualifier": "hasResponse"
+        },
+        {
+          "objectId": "turn:6",
+          "qualifier": "hasNextTurn"
+        }
+      ]
+    },
+    {
+      "id": "prompt:5",
+      "type": "Prompt",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:27.689500+00:00",
+          "value": "{\"parameters\":{\"cache_prompt\":false,\"chat_template_kwargs\":{\"enable_thinking\":false},\"max_tokens\":1024,\"min_p\":0,\"model\":\"Qwen3-4B-Instruct-2507-BF16\",\"reasoning_effort\":\"none\",\"repeat_penalty\":1.0,\"response_format\":{\"json_schema\":{\"name\":\"freight_action\",\"schema\":{\"oneOf\":[{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"enum\":[\"order:F02\"],\"type\":\"string\"}},\"required\":[\"order_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"list_sailings\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"vessel_id\":{\"enum\":[\"sailing:F02-B\",\"sailing:F02-C\",\"sailing:F02-A\"],\"type\":\"string\"}},\"required\":[\"vessel_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"inspect_sailing\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"enum\":[\"order:F02\"],\"type\":\"string\"},\"vessel_id\":{\"enum\":[\"sailing:F02-B\",\"sailing:F02-C\",\"sailing:F02-A\"],\"type\":\"string\"}},\"required\":[\"order_id\",\"vessel_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"book_shipment\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"shipment_id\":{\"enum\":[\"shipment:F02\"],\"type\":\"string\"}},\"required\":[\"shipment_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"get_shipment\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"shipment_id\":{\"enum\":[\"shipment:F02\"],\"type\":\"string\"},\"status\":{\"enum\":[\"BOOKED\",\"CANCELLED\"],\"type\":\"string\"}},\"required\":[\"shipment_id\",\"status\"],\"type\":\"object\"},\"name\":{\"enum\":[\"record_customer_update\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"enum\":[\"order:F02\"],\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"order_id\",\"reason\"],\"type\":\"object\"},\"name\":{\"enum\":[\"escalate_order\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"message\":{\"type\":\"string\"}},\"required\":[\"message\"],\"type\":\"object\"},\"name\":{\"enum\":[\"final\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"}]},\"strict\":true},\"type\":\"json_schema\"},\"seed\":91179,\"stream\":false,\"temperature\":0.7,\"top_k\":40,\"top_p\":0.9},\"layout\":[\"instruction:base\",\"history:5\",\"result:4\"]}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "instruction:base",
+          "qualifier": "hasInstruction"
+        },
+        {
+          "objectId": "history:5",
+          "qualifier": "hasHistory"
+        },
+        {
+          "objectId": "result:4",
+          "qualifier": "hasActionResult"
+        }
+      ]
+    },
+    {
+      "id": "history:5",
+      "type": "History",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:27.689500+00:00",
+          "value": "{\"sources\":[\"response:1\",\"result:1\",\"response:2\",\"result:2\",\"response:3\",\"result:3\",\"response:4\"]}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "response:1",
+          "qualifier": "hasSourceResponse"
+        },
+        {
+          "objectId": "result:1",
+          "qualifier": "hasSourceActionResult"
+        },
+        {
+          "objectId": "response:2",
+          "qualifier": "hasSourceResponse"
+        },
+        {
+          "objectId": "result:2",
+          "qualifier": "hasSourceActionResult"
+        },
+        {
+          "objectId": "response:3",
+          "qualifier": "hasSourceResponse"
+        },
+        {
+          "objectId": "result:3",
+          "qualifier": "hasSourceActionResult"
+        },
+        {
+          "objectId": "response:4",
+          "qualifier": "hasSourceResponse"
+        }
+      ]
+    },
+    {
+      "id": "response:5",
+      "type": "Response",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:29.487366+00:00",
+          "value": "{\"provider\":{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"{\\\"name\\\":\\\"book_shipment\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"order:F02\\\",\\\"vessel_id\\\":\\\"sailing:F02-B\\\"}}\",\"role\":\"assistant\"}}],\"created\":1789753889,\"id\":\"chatcmpl-a6cz7woFcsp9gogSOXKHFvrMrVSc0M60\",\"model\":\"Qwen3-4B-Instruct-2507-BF16\",\"object\":\"chat.completion\",\"system_fingerprint\":\"b11015-c57da6fd8\",\"timings\":{\"cache_n\":0,\"predicted_ms\":1166.105,\"predicted_n\":29,\"predicted_per_second\":24.011559850956818,\"predicted_per_token_ms\":41.64660714285714,\"prompt_ms\":586.787,\"prompt_n\":1331,\"prompt_per_second\":2268.284743867877,\"prompt_per_token_ms\":0.44086175807663414},\"usage\":{\"completion_tokens\":29,\"prompt_tokens\":1331,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":1360}},\"message\":{\"content\":\"{\\\"name\\\":\\\"book_shipment\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"order:F02\\\",\\\"vessel_id\\\":\\\"sailing:F02-B\\\"}}\",\"role\":\"assistant\"}}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "request:5",
+          "qualifier": "hasActionRequest"
+        }
+      ]
+    },
+    {
+      "id": "request:5",
+      "type": "ActionRequest",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:29.493497+00:00",
+          "value": "{\"name\":\"book_shipment\",\"arguments\":{\"order_id\":\"order:F02\",\"vessel_id\":\"sailing:F02-B\"}}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "order:F02",
+          "qualifier": "targetsObject"
+        },
+        {
+          "objectId": "sailing:F02-B",
+          "qualifier": "targetsObject"
+        },
+        {
+          "objectId": "execution:5",
+          "qualifier": "hasExecution"
+        }
+      ]
+    },
+    {
+      "id": "execution:5",
+      "type": "Execution",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:29.493765+00:00",
+          "value": "{\"outcome\":\"pending\"}"
+        },
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:29.494550+00:00",
+          "value": "{\"outcome\":\"rejected\"}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "order:F02",
+          "qualifier": "actOn"
+        },
+        {
+          "objectId": "sailing:F02-B",
+          "qualifier": "actOn"
+        },
+        {
+          "objectId": "result:5",
+          "qualifier": "producesResult"
+        }
+      ]
+    },
+    {
+      "id": "result:5",
+      "type": "ActionResult",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:29.494826+00:00",
+          "value": "{\"message\":{\"content\":\"{\\\"tool_result\\\":{\\\"name\\\":\\\"book_shipment\\\",\\\"request_id\\\":\\\"request:5\\\",\\\"result\\\":{\\\"error\\\":\\\"Current sailing violates route, timing, status, or capacity constraints; inspect current details\\\",\\\"objects\\\":[],\\\"ok\\\":false}}}\",\"role\":\"user\"},\"data\":{\"error\":\"Current sailing violates route, timing, status, or capacity constraints; inspect current details\",\"objects\":[],\"ok\":false}}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "request:5",
+          "qualifier": "resultOf"
+        }
+      ]
+    },
+    {
+      "id": "turn:6",
+      "type": "Turn",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:29.533854+00:00",
+          "value": "{\"index\":6,\"task_id\":\"F02\"}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "prompt:6",
+          "qualifier": "hasPrompt"
+        },
+        {
+          "objectId": "response:6",
+          "qualifier": "hasResponse"
+        },
+        {
+          "objectId": "turn:7",
+          "qualifier": "hasNextTurn"
+        }
+      ]
+    },
+    {
+      "id": "prompt:6",
+      "type": "Prompt",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:29.533854+00:00",
+          "value": "{\"parameters\":{\"cache_prompt\":false,\"chat_template_kwargs\":{\"enable_thinking\":false},\"max_tokens\":1024,\"min_p\":0,\"model\":\"Qwen3-4B-Instruct-2507-BF16\",\"reasoning_effort\":\"none\",\"repeat_penalty\":1.0,\"response_format\":{\"json_schema\":{\"name\":\"freight_action\",\"schema\":{\"oneOf\":[{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"enum\":[\"order:F02\"],\"type\":\"string\"}},\"required\":[\"order_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"list_sailings\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"vessel_id\":{\"enum\":[\"sailing:F02-B\",\"sailing:F02-C\",\"sailing:F02-A\"],\"type\":\"string\"}},\"required\":[\"vessel_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"inspect_sailing\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"enum\":[\"order:F02\"],\"type\":\"string\"},\"vessel_id\":{\"enum\":[\"sailing:F02-B\",\"sailing:F02-C\",\"sailing:F02-A\"],\"type\":\"string\"}},\"required\":[\"order_id\",\"vessel_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"book_shipment\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"shipment_id\":{\"enum\":[\"shipment:F02\"],\"type\":\"string\"}},\"required\":[\"shipment_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"get_shipment\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"shipment_id\":{\"enum\":[\"shipment:F02\"],\"type\":\"string\"},\"status\":{\"enum\":[\"BOOKED\",\"CANCELLED\"],\"type\":\"string\"}},\"required\":[\"shipment_id\",\"status\"],\"type\":\"object\"},\"name\":{\"enum\":[\"record_customer_update\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"enum\":[\"order:F02\"],\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"order_id\",\"reason\"],\"type\":\"object\"},\"name\":{\"enum\":[\"escalate_order\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"message\":{\"type\":\"string\"}},\"required\":[\"message\"],\"type\":\"object\"},\"name\":{\"enum\":[\"final\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"}]},\"strict\":true},\"type\":\"json_schema\"},\"seed\":91180,\"stream\":false,\"temperature\":0.7,\"top_k\":40,\"top_p\":0.9},\"layout\":[\"instruction:base\",\"history:6\",\"result:5\"]}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "instruction:base",
+          "qualifier": "hasInstruction"
+        },
+        {
+          "objectId": "history:6",
+          "qualifier": "hasHistory"
+        },
+        {
+          "objectId": "result:5",
+          "qualifier": "hasActionResult"
+        }
+      ]
+    },
+    {
+      "id": "history:6",
+      "type": "History",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:29.533854+00:00",
+          "value": "{\"sources\":[\"response:1\",\"result:1\",\"response:2\",\"result:2\",\"response:3\",\"result:3\",\"response:4\",\"result:4\",\"response:5\"]}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "response:1",
+          "qualifier": "hasSourceResponse"
+        },
+        {
+          "objectId": "result:1",
+          "qualifier": "hasSourceActionResult"
+        },
+        {
+          "objectId": "response:2",
+          "qualifier": "hasSourceResponse"
+        },
+        {
+          "objectId": "result:2",
+          "qualifier": "hasSourceActionResult"
+        },
+        {
+          "objectId": "response:3",
+          "qualifier": "hasSourceResponse"
+        },
+        {
+          "objectId": "result:3",
+          "qualifier": "hasSourceActionResult"
+        },
+        {
+          "objectId": "response:4",
+          "qualifier": "hasSourceResponse"
+        },
+        {
+          "objectId": "result:4",
+          "qualifier": "hasSourceActionResult"
+        },
+        {
+          "objectId": "response:5",
+          "qualifier": "hasSourceResponse"
+        }
+      ]
+    },
+    {
+      "id": "response:6",
+      "type": "Response",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:31.038311+00:00",
+          "value": "{\"provider\":{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"{\\\"name\\\":\\\"inspect_sailing\\\",\\\"arguments\\\":{\\\"vessel_id\\\":\\\"sailing:F02-B\\\"}}\",\"role\":\"assistant\"}}],\"created\":1789753891,\"id\":\"chatcmpl-Q9IGjgry0p4NjXcQx1BcKHTRXD1z5qtW\",\"model\":\"Qwen3-4B-Instruct-2507-BF16\",\"object\":\"chat.completion\",\"system_fingerprint\":\"b11015-c57da6fd8\",\"timings\":{\"cache_n\":0,\"predicted_ms\":831.0,\"predicted_n\":21,\"predicted_per_second\":24.06738868832732,\"predicted_per_token_ms\":41.55,\"prompt_ms\":626.073,\"prompt_n\":1414,\"prompt_per_second\":2258.5225684544776,\"prompt_per_token_ms\":0.44276732673267327},\"usage\":{\"completion_tokens\":21,\"prompt_tokens\":1414,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":1435}},\"message\":{\"content\":\"{\\\"name\\\":\\\"inspect_sailing\\\",\\\"arguments\\\":{\\\"vessel_id\\\":\\\"sailing:F02-B\\\"}}\",\"role\":\"assistant\"}}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "request:6",
+          "qualifier": "hasActionRequest"
+        }
+      ]
+    },
+    {
+      "id": "request:6",
+      "type": "ActionRequest",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:31.053032+00:00",
+          "value": "{\"name\":\"inspect_sailing\",\"arguments\":{\"vessel_id\":\"sailing:F02-B\"}}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "sailing:F02-B",
+          "qualifier": "targetsObject"
+        },
+        {
+          "objectId": "execution:6",
+          "qualifier": "hasExecution"
+        }
+      ]
+    },
+    {
+      "id": "execution:6",
+      "type": "Execution",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:31.053552+00:00",
+          "value": "{\"outcome\":\"pending\"}"
+        },
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:31.054501+00:00",
+          "value": "{\"outcome\":\"success\"}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "sailing:F02-B",
+          "qualifier": "actOn"
+        },
+        {
+          "objectId": "result:6",
+          "qualifier": "producesResult"
+        }
+      ]
+    },
+    {
+      "id": "result:6",
+      "type": "ActionResult",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:31.054854+00:00",
+          "value": "{\"message\":{\"content\":\"{\\\"tool_result\\\":{\\\"name\\\":\\\"inspect_sailing\\\",\\\"request_id\\\":\\\"request:6\\\",\\\"result\\\":{\\\"objects\\\":[{\\\"arrival_days\\\":11.5,\\\"capacity\\\":4,\\\"departure_days\\\":2.7,\\\"destination\\\":\\\"New York\\\",\\\"id\\\":\\\"sailing:F02-B\\\",\\\"kind\\\":\\\"Sailing\\\",\\\"origin\\\":\\\"Hamburg\\\",\\\"price\\\":1025,\\\"status\\\":\\\"SCHEDULED\\\",\\\"updated_at\\\":\\\"2026-09-18T09:00:00+00:00\\\",\\\"version\\\":1}],\\\"ok\\\":true}}}\",\"role\":\"user\"},\"data\":{\"objects\":[{\"arrival_days\":11.5,\"capacity\":4,\"departure_days\":2.7,\"destination\":\"New York\",\"id\":\"sailing:F02-B\",\"kind\":\"Sailing\",\"origin\":\"Hamburg\",\"price\":1025,\"status\":\"SCHEDULED\",\"updated_at\":\"2026-09-18T09:00:00+00:00\",\"version\":1}],\"ok\":true}}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "request:6",
+          "qualifier": "resultOf"
+        },
+        {
+          "objectId": "sailing:F02-B",
+          "qualifier": "describesObject"
+        }
+      ]
+    },
+    {
+      "id": "turn:7",
+      "type": "Turn",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:31.098347+00:00",
+          "value": "{\"index\":7,\"task_id\":\"F02\"}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "prompt:7",
+          "qualifier": "hasPrompt"
+        },
+        {
+          "objectId": "response:7",
+          "qualifier": "hasResponse"
+        },
+        {
+          "objectId": "turn:8",
+          "qualifier": "hasNextTurn"
+        }
+      ]
+    },
+    {
+      "id": "prompt:7",
+      "type": "Prompt",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:31.098347+00:00",
+          "value": "{\"parameters\":{\"cache_prompt\":false,\"chat_template_kwargs\":{\"enable_thinking\":false},\"max_tokens\":1024,\"min_p\":0,\"model\":\"Qwen3-4B-Instruct-2507-BF16\",\"reasoning_effort\":\"none\",\"repeat_penalty\":1.0,\"response_format\":{\"json_schema\":{\"name\":\"freight_action\",\"schema\":{\"oneOf\":[{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"enum\":[\"order:F02\"],\"type\":\"string\"}},\"required\":[\"order_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"list_sailings\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"vessel_id\":{\"enum\":[\"sailing:F02-B\",\"sailing:F02-C\",\"sailing:F02-A\"],\"type\":\"string\"}},\"required\":[\"vessel_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"inspect_sailing\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"enum\":[\"order:F02\"],\"type\":\"string\"},\"vessel_id\":{\"enum\":[\"sailing:F02-B\",\"sailing:F02-C\",\"sailing:F02-A\"],\"type\":\"string\"}},\"required\":[\"order_id\",\"vessel_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"book_shipment\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"shipment_id\":{\"enum\":[\"shipment:F02\"],\"type\":\"string\"}},\"required\":[\"shipment_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"get_shipment\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"shipment_id\":{\"enum\":[\"shipment:F02\"],\"type\":\"string\"},\"status\":{\"enum\":[\"BOOKED\",\"CANCELLED\"],\"type\":\"string\"}},\"required\":[\"shipment_id\",\"status\"],\"type\":\"object\"},\"name\":{\"enum\":[\"record_customer_update\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"enum\":[\"order:F02\"],\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"order_id\",\"reason\"],\"type\":\"object\"},\"name\":{\"enum\":[\"escalate_order\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"message\":{\"type\":\"string\"}},\"required\":[\"message\"],\"type\":\"object\"},\"name\":{\"enum\":[\"final\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"}]},\"strict\":true},\"type\":\"json_schema\"},\"seed\":91181,\"stream\":false,\"temperature\":0.7,\"top_k\":40,\"top_p\":0.9},\"layout\":[\"instruction:base\",\"history:7\",\"result:6\"]}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "instruction:base",
+          "qualifier": "hasInstruction"
+        },
+        {
+          "objectId": "history:7",
+          "qualifier": "hasHistory"
+        },
+        {
+          "objectId": "result:6",
+          "qualifier": "hasActionResult"
+        }
+      ]
+    },
+    {
+      "id": "history:7",
+      "type": "History",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:31.098347+00:00",
+          "value": "{\"sources\":[\"response:1\",\"result:1\",\"response:2\",\"result:2\",\"response:3\",\"result:3\",\"response:4\",\"result:4\",\"response:5\",\"result:5\",\"response:6\"]}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "response:1",
+          "qualifier": "hasSourceResponse"
+        },
+        {
+          "objectId": "result:1",
+          "qualifier": "hasSourceActionResult"
+        },
+        {
+          "objectId": "response:2",
+          "qualifier": "hasSourceResponse"
+        },
+        {
+          "objectId": "result:2",
+          "qualifier": "hasSourceActionResult"
+        },
+        {
+          "objectId": "response:3",
+          "qualifier": "hasSourceResponse"
+        },
+        {
+          "objectId": "result:3",
+          "qualifier": "hasSourceActionResult"
+        },
+        {
+          "objectId": "response:4",
+          "qualifier": "hasSourceResponse"
+        },
+        {
+          "objectId": "result:4",
+          "qualifier": "hasSourceActionResult"
+        },
+        {
+          "objectId": "response:5",
+          "qualifier": "hasSourceResponse"
+        },
+        {
+          "objectId": "result:5",
+          "qualifier": "hasSourceActionResult"
+        },
+        {
+          "objectId": "response:6",
+          "qualifier": "hasSourceResponse"
+        }
+      ]
+    },
+    {
+      "id": "response:7",
+      "type": "Response",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:32.975653+00:00",
+          "value": "{\"provider\":{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"{\\\"name\\\":\\\"book_shipment\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"order:F02\\\",\\\"vessel_id\\\":\\\"sailing:F02-A\\\"}}\",\"role\":\"assistant\"}}],\"created\":1789753892,\"id\":\"chatcmpl-9nb7mMv2S5SillryRH88pYcSbYD3aQxX\",\"model\":\"Qwen3-4B-Instruct-2507-BF16\",\"object\":\"chat.completion\",\"system_fingerprint\":\"b11015-c57da6fd8\",\"timings\":{\"cache_n\":0,\"predicted_ms\":1134.039,\"predicted_n\":29,\"predicted_per_second\":24.69050888020606,\"predicted_per_token_ms\":40.501392857142854,\"prompt_ms\":695.476,\"prompt_n\":1559,\"prompt_per_second\":2241.6301928463386,\"prompt_per_token_ms\":0.4461039127645927},\"usage\":{\"completion_tokens\":29,\"prompt_tokens\":1559,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":1588}},\"message\":{\"content\":\"{\\\"name\\\":\\\"book_shipment\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"order:F02\\\",\\\"vessel_id\\\":\\\"sailing:F02-A\\\"}}\",\"role\":\"assistant\"}}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "request:7",
+          "qualifier": "hasActionRequest"
+        }
+      ]
+    },
+    {
+      "id": "request:7",
+      "type": "ActionRequest",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:32.990770+00:00",
+          "value": "{\"name\":\"book_shipment\",\"arguments\":{\"order_id\":\"order:F02\",\"vessel_id\":\"sailing:F02-A\"}}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "order:F02",
+          "qualifier": "targetsObject"
+        },
+        {
+          "objectId": "sailing:F02-A",
+          "qualifier": "targetsObject"
+        },
+        {
+          "objectId": "execution:7",
+          "qualifier": "hasExecution"
+        }
+      ]
+    },
+    {
+      "id": "execution:7",
+      "type": "Execution",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:32.991243+00:00",
+          "value": "{\"outcome\":\"pending\"}"
+        },
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:32.992596+00:00",
+          "value": "{\"outcome\":\"rejected\"}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "order:F02",
+          "qualifier": "actOn"
+        },
+        {
+          "objectId": "sailing:F02-A",
+          "qualifier": "actOn"
+        },
+        {
+          "objectId": "result:7",
+          "qualifier": "producesResult"
+        }
+      ]
+    },
+    {
+      "id": "result:7",
+      "type": "ActionResult",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:32.993049+00:00",
+          "value": "{\"message\":{\"content\":\"{\\\"tool_result\\\":{\\\"name\\\":\\\"book_shipment\\\",\\\"request_id\\\":\\\"request:7\\\",\\\"result\\\":{\\\"error\\\":\\\"Current sailing violates route, timing, status, or capacity constraints; inspect current details\\\",\\\"objects\\\":[],\\\"ok\\\":false}}}\",\"role\":\"user\"},\"data\":{\"error\":\"Current sailing violates route, timing, status, or capacity constraints; inspect current details\",\"objects\":[],\"ok\":false}}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "request:7",
+          "qualifier": "resultOf"
+        }
+      ]
+    },
+    {
+      "id": "turn:8",
+      "type": "Turn",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:33.036136+00:00",
+          "value": "{\"index\":8,\"task_id\":\"F02\"}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "prompt:8",
+          "qualifier": "hasPrompt"
+        },
+        {
+          "objectId": "response:8",
+          "qualifier": "hasResponse"
+        },
+        {
+          "objectId": "turn:9",
+          "qualifier": "hasNextTurn"
+        }
+      ]
+    },
+    {
+      "id": "prompt:8",
+      "type": "Prompt",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:33.036136+00:00",
+          "value": "{\"parameters\":{\"cache_prompt\":false,\"chat_template_kwargs\":{\"enable_thinking\":false},\"max_tokens\":1024,\"min_p\":0,\"model\":\"Qwen3-4B-Instruct-2507-BF16\",\"reasoning_effort\":\"none\",\"repeat_penalty\":1.0,\"response_format\":{\"json_schema\":{\"name\":\"freight_action\",\"schema\":{\"oneOf\":[{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"enum\":[\"order:F02\"],\"type\":\"string\"}},\"required\":[\"order_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"list_sailings\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"vessel_id\":{\"enum\":[\"sailing:F02-B\",\"sailing:F02-C\",\"sailing:F02-A\"],\"type\":\"string\"}},\"required\":[\"vessel_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"inspect_sailing\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"enum\":[\"order:F02\"],\"type\":\"string\"},\"vessel_id\":{\"enum\":[\"sailing:F02-B\",\"sailing:F02-C\",\"sailing:F02-A\"],\"type\":\"string\"}},\"required\":[\"order_id\",\"vessel_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"book_shipment\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"shipment_id\":{\"enum\":[\"shipment:F02\"],\"type\":\"string\"}},\"required\":[\"shipment_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"get_shipment\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"shipment_id\":{\"enum\":[\"shipment:F02\"],\"type\":\"string\"},\"status\":{\"enum\":[\"BOOKED\",\"CANCELLED\"],\"type\":\"string\"}},\"required\":[\"shipment_id\",\"status\"],\"type\":\"object\"},\"name\":{\"enum\":[\"record_customer_update\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"enum\":[\"order:F02\"],\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"order_id\",\"reason\"],\"type\":\"object\"},\"name\":{\"enum\":[\"escalate_order\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"message\":{\"type\":\"string\"}},\"required\":[\"message\"],\"type\":\"object\"},\"name\":{\"enum\":[\"final\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"}]},\"strict\":true},\"type\":\"json_schema\"},\"seed\":91182,\"stream\":false,\"temperature\":0.7,\"top_k\":40,\"top_p\":0.9},\"layout\":[\"instruction:base\",\"history:8\",\"result:7\"]}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "instruction:base",
+          "qualifier": "hasInstruction"
+        },
+        {
+          "objectId": "history:8",
+          "qualifier": "hasHistory"
+        },
+        {
+          "objectId": "result:7",
+          "qualifier": "hasActionResult"
+        }
+      ]
+    },
+    {
+      "id": "history:8",
+      "type": "History",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:33.036136+00:00",
+          "value": "{\"sources\":[\"response:1\",\"result:1\",\"response:2\",\"result:2\",\"response:3\",\"result:3\",\"response:4\",\"result:4\",\"response:5\",\"result:5\",\"response:6\",\"result:6\",\"response:7\"]}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "response:1",
+          "qualifier": "hasSourceResponse"
+        },
+        {
+          "objectId": "result:1",
+          "qualifier": "hasSourceActionResult"
+        },
+        {
+          "objectId": "response:2",
+          "qualifier": "hasSourceResponse"
+        },
+        {
+          "objectId": "result:2",
+          "qualifier": "hasSourceActionResult"
+        },
+        {
+          "objectId": "response:3",
+          "qualifier": "hasSourceResponse"
+        },
+        {
+          "objectId": "result:3",
+          "qualifier": "hasSourceActionResult"
+        },
+        {
+          "objectId": "response:4",
+          "qualifier": "hasSourceResponse"
+        },
+        {
+          "objectId": "result:4",
+          "qualifier": "hasSourceActionResult"
+        },
+        {
+          "objectId": "response:5",
+          "qualifier": "hasSourceResponse"
+        },
+        {
+          "objectId": "result:5",
+          "qualifier": "hasSourceActionResult"
+        },
+        {
+          "objectId": "response:6",
+          "qualifier": "hasSourceResponse"
+        },
+        {
+          "objectId": "result:6",
+          "qualifier": "hasSourceActionResult"
+        },
+        {
+          "objectId": "response:7",
+          "qualifier": "hasSourceResponse"
+        }
+      ]
+    },
+    {
+      "id": "response:8",
+      "type": "Response",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:34.616865+00:00",
+          "value": "{\"provider\":{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"{\\\"name\\\":\\\"inspect_sailing\\\",\\\"arguments\\\":{\\\"vessel_id\\\":\\\"sailing:F02-A\\\"}}\",\"role\":\"assistant\"}}],\"created\":1789753894,\"id\":\"chatcmpl-jzkvLHGAoUsfVY46Xv3vICII8BvBUyQK\",\"model\":\"Qwen3-4B-Instruct-2507-BF16\",\"object\":\"chat.completion\",\"system_fingerprint\":\"b11015-c57da6fd8\",\"timings\":{\"cache_n\":0,\"predicted_ms\":841.229,\"predicted_n\":21,\"predicted_per_second\":23.774739101956776,\"predicted_per_token_ms\":42.06145,\"prompt_ms\":691.307,\"prompt_n\":1642,\"prompt_per_second\":2375.2110133413953,\"prompt_per_token_ms\":0.4210152253349574},\"usage\":{\"completion_tokens\":21,\"prompt_tokens\":1642,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":1663}},\"message\":{\"content\":\"{\\\"name\\\":\\\"inspect_sailing\\\",\\\"arguments\\\":{\\\"vessel_id\\\":\\\"sailing:F02-A\\\"}}\",\"role\":\"assistant\"}}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "request:8",
+          "qualifier": "hasActionRequest"
+        }
+      ]
+    },
+    {
+      "id": "request:8",
+      "type": "ActionRequest",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:34.632548+00:00",
+          "value": "{\"name\":\"inspect_sailing\",\"arguments\":{\"vessel_id\":\"sailing:F02-A\"}}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "sailing:F02-A",
+          "qualifier": "targetsObject"
+        },
+        {
+          "objectId": "execution:8",
+          "qualifier": "hasExecution"
+        }
+      ]
+    },
+    {
+      "id": "execution:8",
+      "type": "Execution",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:34.633462+00:00",
+          "value": "{\"outcome\":\"pending\"}"
+        },
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:34.634457+00:00",
+          "value": "{\"outcome\":\"success\"}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "sailing:F02-A",
+          "qualifier": "actOn"
+        },
+        {
+          "objectId": "result:8",
+          "qualifier": "producesResult"
+        }
+      ]
+    },
+    {
+      "id": "result:8",
+      "type": "ActionResult",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:34.634770+00:00",
+          "value": "{\"message\":{\"content\":\"{\\\"tool_result\\\":{\\\"name\\\":\\\"inspect_sailing\\\",\\\"request_id\\\":\\\"request:8\\\",\\\"result\\\":{\\\"objects\\\":[{\\\"arrival_days\\\":14.5,\\\"capacity\\\":4,\\\"departure_days\\\":5.2,\\\"destination\\\":\\\"New York\\\",\\\"id\\\":\\\"sailing:F02-A\\\",\\\"kind\\\":\\\"Sailing\\\",\\\"origin\\\":\\\"Hamburg\\\",\\\"price\\\":925,\\\"status\\\":\\\"SCHEDULED\\\",\\\"updated_at\\\":\\\"2026-09-18T08:00:00+00:00\\\",\\\"version\\\":0}],\\\"ok\\\":true}}}\",\"role\":\"user\"},\"data\":{\"objects\":[{\"arrival_days\":14.5,\"capacity\":4,\"departure_days\":5.2,\"destination\":\"New York\",\"id\":\"sailing:F02-A\",\"kind\":\"Sailing\",\"origin\":\"Hamburg\",\"price\":925,\"status\":\"SCHEDULED\",\"updated_at\":\"2026-09-18T08:00:00+00:00\",\"version\":0}],\"ok\":true}}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "request:8",
+          "qualifier": "resultOf"
+        },
+        {
+          "objectId": "sailing:F02-A",
+          "qualifier": "describesObject"
+        }
+      ]
+    },
+    {
+      "id": "turn:9",
+      "type": "Turn",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:34.679360+00:00",
+          "value": "{\"index\":9,\"task_id\":\"F02\"}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "prompt:9",
+          "qualifier": "hasPrompt"
+        },
+        {
+          "objectId": "response:9",
+          "qualifier": "hasResponse"
+        },
+        {
+          "objectId": "turn:10",
+          "qualifier": "hasNextTurn"
+        }
+      ]
+    },
+    {
+      "id": "prompt:9",
+      "type": "Prompt",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:34.679360+00:00",
+          "value": "{\"parameters\":{\"cache_prompt\":false,\"chat_template_kwargs\":{\"enable_thinking\":false},\"max_tokens\":1024,\"min_p\":0,\"model\":\"Qwen3-4B-Instruct-2507-BF16\",\"reasoning_effort\":\"none\",\"repeat_penalty\":1.0,\"response_format\":{\"json_schema\":{\"name\":\"freight_action\",\"schema\":{\"oneOf\":[{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"enum\":[\"order:F02\"],\"type\":\"string\"}},\"required\":[\"order_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"list_sailings\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"vessel_id\":{\"enum\":[\"sailing:F02-B\",\"sailing:F02-C\",\"sailing:F02-A\"],\"type\":\"string\"}},\"required\":[\"vessel_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"inspect_sailing\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"enum\":[\"order:F02\"],\"type\":\"string\"},\"vessel_id\":{\"enum\":[\"sailing:F02-B\",\"sailing:F02-C\",\"sailing:F02-A\"],\"type\":\"string\"}},\"required\":[\"order_id\",\"vessel_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"book_shipment\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"shipment_id\":{\"enum\":[\"shipment:F02\"],\"type\":\"string\"}},\"required\":[\"shipment_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"get_shipment\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"shipment_id\":{\"enum\":[\"shipment:F02\"],\"type\":\"string\"},\"status\":{\"enum\":[\"BOOKED\",\"CANCELLED\"],\"type\":\"string\"}},\"required\":[\"shipment_id\",\"status\"],\"type\":\"object\"},\"name\":{\"enum\":[\"record_customer_update\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"enum\":[\"order:F02\"],\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"order_id\",\"reason\"],\"type\":\"object\"},\"name\":{\"enum\":[\"escalate_order\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"message\":{\"type\":\"string\"}},\"required\":[\"message\"],\"type\":\"object\"},\"name\":{\"enum\":[\"final\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"}]},\"strict\":true},\"type\":\"json_schema\"},\"seed\":91183,\"stream\":false,\"temperature\":0.7,\"top_k\":40,\"top_p\":0.9},\"layout\":[\"instruction:base\",\"history:9\",\"result:8\"]}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "instruction:base",
+          "qualifier": "hasInstruction"
+        },
+        {
+          "objectId": "history:9",
+          "qualifier": "hasHistory"
+        },
+        {
+          "objectId": "result:8",
+          "qualifier": "hasActionResult"
+        }
+      ]
+    },
+    {
+      "id": "history:9",
+      "type": "History",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:34.679360+00:00",
+          "value": "{\"sources\":[\"response:1\",\"result:1\",\"response:2\",\"result:2\",\"response:3\",\"result:3\",\"response:4\",\"result:4\",\"response:5\",\"result:5\",\"response:6\",\"result:6\",\"response:7\",\"result:7\",\"response:8\"]}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "response:1",
+          "qualifier": "hasSourceResponse"
+        },
+        {
+          "objectId": "result:1",
+          "qualifier": "hasSourceActionResult"
+        },
+        {
+          "objectId": "response:2",
+          "qualifier": "hasSourceResponse"
+        },
+        {
+          "objectId": "result:2",
+          "qualifier": "hasSourceActionResult"
+        },
+        {
+          "objectId": "response:3",
+          "qualifier": "hasSourceResponse"
+        },
+        {
+          "objectId": "result:3",
+          "qualifier": "hasSourceActionResult"
+        },
+        {
+          "objectId": "response:4",
+          "qualifier": "hasSourceResponse"
+        },
+        {
+          "objectId": "result:4",
+          "qualifier": "hasSourceActionResult"
+        },
+        {
+          "objectId": "response:5",
+          "qualifier": "hasSourceResponse"
+        },
+        {
+          "objectId": "result:5",
+          "qualifier": "hasSourceActionResult"
+        },
+        {
+          "objectId": "response:6",
+          "qualifier": "hasSourceResponse"
+        },
+        {
+          "objectId": "result:6",
+          "qualifier": "hasSourceActionResult"
+        },
+        {
+          "objectId": "response:7",
+          "qualifier": "hasSourceResponse"
+        },
+        {
+          "objectId": "result:7",
+          "qualifier": "hasSourceActionResult"
+        },
+        {
+          "objectId": "response:8",
+          "qualifier": "hasSourceResponse"
+        }
+      ]
+    },
+    {
+      "id": "response:9",
+      "type": "Response",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:37.693794+00:00",
+          "value": "{\"provider\":{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"{\\\"name\\\":\\\"escalate_order\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"order:F02\\\",\\\"reason\\\":\\\"No suitable sailing found that meets the required departure after day 3.2, arrival before day 12.5, and available capacity for 2 units.\\\"}}\",\"role\":\"assistant\"}}],\"created\":1789753897,\"id\":\"chatcmpl-a0EinxRsBry04VINqWW6K9yZKwMdRaqC\",\"model\":\"Qwen3-4B-Instruct-2507-BF16\",\"object\":\"chat.completion\",\"system_fingerprint\":\"b11015-c57da6fd8\",\"timings\":{\"cache_n\":0,\"predicted_ms\":2210.051,\"predicted_n\":54,\"predicted_per_second\":23.981347036787838,\"predicted_per_token_ms\":41.69907547169811,\"prompt_ms\":757.519,\"prompt_n\":1786,\"prompt_per_second\":2357.6966386321665,\"prompt_per_token_ms\":0.42414277715565507},\"usage\":{\"completion_tokens\":54,\"prompt_tokens\":1786,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":1840}},\"message\":{\"content\":\"{\\\"name\\\":\\\"escalate_order\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"order:F02\\\",\\\"reason\\\":\\\"No suitable sailing found that meets the required departure after day 3.2, arrival before day 12.5, and available capacity for 2 units.\\\"}}\",\"role\":\"assistant\"}}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "request:9",
+          "qualifier": "hasActionRequest"
+        }
+      ]
+    },
+    {
+      "id": "request:9",
+      "type": "ActionRequest",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:37.707423+00:00",
+          "value": "{\"name\":\"escalate_order\",\"arguments\":{\"order_id\":\"order:F02\",\"reason\":\"No suitable sailing found that meets the required departure after day 3.2, arrival before day 12.5, and available capacity for 2 units.\"}}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "order:F02",
+          "qualifier": "targetsObject"
+        },
+        {
+          "objectId": "execution:9",
+          "qualifier": "hasExecution"
+        }
+      ]
+    },
+    {
+      "id": "execution:9",
+      "type": "Execution",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:37.708264+00:00",
+          "value": "{\"outcome\":\"pending\"}"
+        },
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:37.710922+00:00",
+          "value": "{\"outcome\":\"success\"}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "order:F02",
+          "qualifier": "actOn"
+        },
+        {
+          "objectId": "result:9",
+          "qualifier": "producesResult"
+        }
+      ]
+    },
+    {
+      "id": "result:9",
+      "type": "ActionResult",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:37.711303+00:00",
+          "value": "{\"message\":{\"content\":\"{\\\"tool_result\\\":{\\\"name\\\":\\\"escalate_order\\\",\\\"request_id\\\":\\\"request:9\\\",\\\"result\\\":{\\\"objects\\\":[{\\\"customer_id\\\":\\\"customer:F02\\\",\\\"destination\\\":\\\"New York\\\",\\\"earliest_departure_days\\\":3.2,\\\"escalation_reason\\\":\\\"No suitable sailing found that meets the required departure after day 3.2, arrival before day 12.5, and available capacity for 2 units.\\\",\\\"id\\\":\\\"order:F02\\\",\\\"kind\\\":\\\"Order\\\",\\\"latest_arrival_days\\\":12.5,\\\"origin\\\":\\\"Hamburg\\\",\\\"status\\\":\\\"ESCALATED\\\",\\\"units\\\":2}],\\\"ok\\\":true}}}\",\"role\":\"user\"},\"data\":{\"objects\":[{\"customer_id\":\"customer:F02\",\"destination\":\"New York\",\"earliest_departure_days\":3.2,\"escalation_reason\":\"No suitable sailing found that meets the required departure after day 3.2, arrival before day 12.5, and available capacity for 2 units.\",\"id\":\"order:F02\",\"kind\":\"Order\",\"latest_arrival_days\":12.5,\"origin\":\"Hamburg\",\"status\":\"ESCALATED\",\"units\":2}],\"ok\":true}}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "request:9",
+          "qualifier": "resultOf"
+        },
+        {
+          "objectId": "order:F02",
+          "qualifier": "describesObject"
+        }
+      ]
+    },
+    {
+      "id": "turn:10",
+      "type": "Turn",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:37.753165+00:00",
+          "value": "{\"index\":10,\"task_id\":\"F02\"}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "prompt:10",
+          "qualifier": "hasPrompt"
+        },
+        {
+          "objectId": "response:10",
+          "qualifier": "hasResponse"
+        }
+      ]
+    },
+    {
+      "id": "prompt:10",
+      "type": "Prompt",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:37.753165+00:00",
+          "value": "{\"parameters\":{\"cache_prompt\":false,\"chat_template_kwargs\":{\"enable_thinking\":false},\"max_tokens\":1024,\"min_p\":0,\"model\":\"Qwen3-4B-Instruct-2507-BF16\",\"reasoning_effort\":\"none\",\"repeat_penalty\":1.0,\"response_format\":{\"json_schema\":{\"name\":\"freight_action\",\"schema\":{\"oneOf\":[{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"enum\":[\"order:F02\"],\"type\":\"string\"}},\"required\":[\"order_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"list_sailings\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"vessel_id\":{\"enum\":[\"sailing:F02-B\",\"sailing:F02-C\",\"sailing:F02-A\"],\"type\":\"string\"}},\"required\":[\"vessel_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"inspect_sailing\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"enum\":[\"order:F02\"],\"type\":\"string\"},\"vessel_id\":{\"enum\":[\"sailing:F02-B\",\"sailing:F02-C\",\"sailing:F02-A\"],\"type\":\"string\"}},\"required\":[\"order_id\",\"vessel_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"book_shipment\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"shipment_id\":{\"enum\":[\"shipment:F02\"],\"type\":\"string\"}},\"required\":[\"shipment_id\"],\"type\":\"object\"},\"name\":{\"enum\":[\"get_shipment\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"shipment_id\":{\"enum\":[\"shipment:F02\"],\"type\":\"string\"},\"status\":{\"enum\":[\"BOOKED\",\"CANCELLED\"],\"type\":\"string\"}},\"required\":[\"shipment_id\",\"status\"],\"type\":\"object\"},\"name\":{\"enum\":[\"record_customer_update\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"order_id\":{\"enum\":[\"order:F02\"],\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"order_id\",\"reason\"],\"type\":\"object\"},\"name\":{\"enum\":[\"escalate_order\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"additionalProperties\":false,\"properties\":{\"message\":{\"type\":\"string\"}},\"required\":[\"message\"],\"type\":\"object\"},\"name\":{\"enum\":[\"final\"],\"type\":\"string\"}},\"required\":[\"name\",\"arguments\"],\"type\":\"object\"}]},\"strict\":true},\"type\":\"json_schema\"},\"seed\":91184,\"stream\":false,\"temperature\":0.7,\"top_k\":40,\"top_p\":0.9},\"layout\":[\"instruction:base\",\"history:10\",\"result:9\"]}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "instruction:base",
+          "qualifier": "hasInstruction"
+        },
+        {
+          "objectId": "history:10",
+          "qualifier": "hasHistory"
+        },
+        {
+          "objectId": "result:9",
+          "qualifier": "hasActionResult"
+        }
+      ]
+    },
+    {
+      "id": "history:10",
+      "type": "History",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:37.753165+00:00",
+          "value": "{\"sources\":[\"response:1\",\"result:1\",\"response:2\",\"result:2\",\"response:3\",\"result:3\",\"response:4\",\"result:4\",\"response:5\",\"result:5\",\"response:6\",\"result:6\",\"response:7\",\"result:7\",\"response:8\",\"result:8\",\"response:9\"]}"
+        }
+      ],
+      "relationships": [
+        {
+          "objectId": "response:1",
+          "qualifier": "hasSourceResponse"
+        },
+        {
+          "objectId": "result:1",
+          "qualifier": "hasSourceActionResult"
+        },
+        {
+          "objectId": "response:2",
+          "qualifier": "hasSourceResponse"
+        },
+        {
+          "objectId": "result:2",
+          "qualifier": "hasSourceActionResult"
+        },
+        {
+          "objectId": "response:3",
+          "qualifier": "hasSourceResponse"
+        },
+        {
+          "objectId": "result:3",
+          "qualifier": "hasSourceActionResult"
+        },
+        {
+          "objectId": "response:4",
+          "qualifier": "hasSourceResponse"
+        },
+        {
+          "objectId": "result:4",
+          "qualifier": "hasSourceActionResult"
+        },
+        {
+          "objectId": "response:5",
+          "qualifier": "hasSourceResponse"
+        },
+        {
+          "objectId": "result:5",
+          "qualifier": "hasSourceActionResult"
+        },
+        {
+          "objectId": "response:6",
+          "qualifier": "hasSourceResponse"
+        },
+        {
+          "objectId": "result:6",
+          "qualifier": "hasSourceActionResult"
+        },
+        {
+          "objectId": "response:7",
+          "qualifier": "hasSourceResponse"
+        },
+        {
+          "objectId": "result:7",
+          "qualifier": "hasSourceActionResult"
+        },
+        {
+          "objectId": "response:8",
+          "qualifier": "hasSourceResponse"
+        },
+        {
+          "objectId": "result:8",
+          "qualifier": "hasSourceActionResult"
+        },
+        {
+          "objectId": "response:9",
+          "qualifier": "hasSourceResponse"
+        }
+      ]
+    },
+    {
+      "id": "response:10",
+      "type": "Response",
+      "attributes": [
+        {
+          "name": "payload",
+          "time": "2026-09-18T17:51:41.057521+00:00",
+          "value": "{\"provider\":{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"{\\\"name\\\":\\\"final\\\",\\\"arguments\\\":{\\\"message\\\":\\\"Order F02 could not be booked due to no suitable sailing meeting the required timing (departure after day 3.2, arrival before day 12.5) and capacity constraints. The order has been escalated for manual handling.\\\"}}\",\"role\":\"assistant\"}}],\"created\":1789753901,\"id\":\"chatcmpl-ppv0hqigQoXDA26mnlmX6BtOun7PBeYI\",\"model\":\"Qwen3-4B-Instruct-2507-BF16\",\"object\":\"chat.completion\",\"system_fingerprint\":\"b11015-c57da6fd8\",\"timings\":{\"cache_n\":0,\"predicted_ms\":2409.063,\"predicted_n\":59,\"predicted_per_second\":24.075750613412765,\"predicted_per_token_ms\":41.53556896551724,\"prompt_ms\":849.041,\"prompt_n\":1971,\"prompt_per_second\":2321.4426629573836,\"prompt_per_token_ms\":0.4307666159309995},\"usage\":{\"completion_tokens\":59,\"prompt_tokens\":1971,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":2030}},\"message\":{\"content\":\"{\\\"name\\\":\\\"final\\\",\\\"arguments\\\":{\\\"message\\\":\\\"Order F02 could not be booked due to no suitable sailing meeting the required timing (departure after day 3.2, arrival before day 12.5) and capacity constraints. The order has been escalated for manual handling.\\\"}}\",\"role\":\"assistant\"}}"
+        }
+      ],
+      "relationships": []
+    }
+  ],
+  "events": [
+    {
+      "id": "event:1",
+      "type": "ProcessObject.Registered",
+      "time": "2026-09-18T17:51:22.178334+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "customer:F02",
+          "qualifier": "subject"
+        }
+      ]
+    },
+    {
+      "id": "event:2",
+      "type": "ProcessObject.Registered",
+      "time": "2026-09-18T17:51:22.178470+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "order:F02",
+          "qualifier": "subject"
+        }
+      ]
+    },
+    {
+      "id": "event:3",
+      "type": "ProcessObject.Registered",
+      "time": "2026-09-18T17:51:22.178558+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "sailing:F02-A",
+          "qualifier": "subject"
+        }
+      ]
+    },
+    {
+      "id": "event:4",
+      "type": "ProcessObject.Registered",
+      "time": "2026-09-18T17:51:22.178643+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "sailing:F02-B",
+          "qualifier": "subject"
+        }
+      ]
+    },
+    {
+      "id": "event:5",
+      "type": "ProcessObject.Registered",
+      "time": "2026-09-18T17:51:22.178713+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "sailing:F02-C",
+          "qualifier": "subject"
+        }
+      ]
+    },
+    {
+      "id": "event:6",
+      "type": "Instruction.Registered",
+      "time": "2026-09-18T17:51:22.178886+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "instruction:base",
+          "qualifier": "subject"
+        }
+      ]
+    },
+    {
+      "id": "event:7",
+      "type": "Turn.Started",
+      "time": "2026-09-18T17:51:22.289974+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "turn:1",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "prompt:1",
+          "qualifier": "prompt"
+        }
+      ]
+    },
+    {
+      "id": "event:8",
+      "type": "Prompt.Submitted",
+      "time": "2026-09-18T17:51:22.290166+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "prompt:1",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "turn:1",
+          "qualifier": "turn"
+        }
+      ]
+    },
+    {
+      "id": "event:9",
+      "type": "Response.Received",
+      "time": "2026-09-18T17:51:23.364670+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "response:1",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "turn:1",
+          "qualifier": "turn"
+        }
+      ]
+    },
+    {
+      "id": "event:10",
+      "type": "Turn.Finished",
+      "time": "2026-09-18T17:51:23.501178+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "turn:1",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "response:1",
+          "qualifier": "response"
+        }
+      ]
+    },
+    {
+      "id": "event:11",
+      "type": "ActionRequest.Dispatched",
+      "time": "2026-09-18T17:51:23.501525+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "request:1",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "turn:1",
+          "qualifier": "turn"
+        }
+      ]
+    },
+    {
+      "id": "event:12",
+      "type": "Execution.Started",
+      "time": "2026-09-18T17:51:23.501674+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "execution:1",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "request:1",
+          "qualifier": "request"
+        }
+      ]
+    },
+    {
+      "id": "event:13",
+      "type": "Execution.Finished",
+      "time": "2026-09-18T17:51:23.502028+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "execution:1",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "request:1",
+          "qualifier": "request"
+        },
+        {
+          "objectId": "order:F02",
+          "qualifier": "process_object"
+        },
+        {
+          "objectId": "sailing:F02-B",
+          "qualifier": "process_object"
+        },
+        {
+          "objectId": "sailing:F02-C",
+          "qualifier": "process_object"
+        },
+        {
+          "objectId": "sailing:F02-A",
+          "qualifier": "process_object"
+        }
+      ]
+    },
+    {
+      "id": "event:14",
+      "type": "ActionResult.Received",
+      "time": "2026-09-18T17:51:23.502248+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "result:1",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "execution:1",
+          "qualifier": "execution"
+        },
+        {
+          "objectId": "request:1",
+          "qualifier": "request"
+        }
+      ]
+    },
+    {
+      "id": "event:15",
+      "type": "History.Assembled",
+      "time": "2026-09-18T17:51:23.536067+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "history:2",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "prompt:2",
+          "qualifier": "prompt"
+        }
+      ]
+    },
+    {
+      "id": "event:16",
+      "type": "Turn.Started",
+      "time": "2026-09-18T17:51:23.536246+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "turn:2",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "prompt:2",
+          "qualifier": "prompt"
+        }
+      ]
+    },
+    {
+      "id": "event:17",
+      "type": "Prompt.Submitted",
+      "time": "2026-09-18T17:51:23.536400+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "prompt:2",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "turn:2",
+          "qualifier": "turn"
+        }
+      ]
+    },
+    {
+      "id": "event:18",
+      "type": "Response.Received",
+      "time": "2026-09-18T17:51:24.818239+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "response:2",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "turn:2",
+          "qualifier": "turn"
+        }
+      ]
+    },
+    {
+      "id": "event:19",
+      "type": "Turn.Finished",
+      "time": "2026-09-18T17:51:24.824471+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "turn:2",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "response:2",
+          "qualifier": "response"
+        }
+      ]
+    },
+    {
+      "id": "event:20",
+      "type": "ActionRequest.Dispatched",
+      "time": "2026-09-18T17:51:24.824719+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "request:2",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "turn:2",
+          "qualifier": "turn"
+        }
+      ]
+    },
+    {
+      "id": "event:21",
+      "type": "Execution.Started",
+      "time": "2026-09-18T17:51:24.824943+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "execution:2",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "request:2",
+          "qualifier": "request"
+        }
+      ]
+    },
+    {
+      "id": "event:22",
+      "type": "Execution.Finished",
+      "time": "2026-09-18T17:51:24.825553+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "execution:2",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "request:2",
+          "qualifier": "request"
+        },
+        {
+          "objectId": "sailing:F02-B",
+          "qualifier": "process_object"
+        }
+      ]
+    },
+    {
+      "id": "event:23",
+      "type": "ActionResult.Received",
+      "time": "2026-09-18T17:51:24.825852+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "result:2",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "execution:2",
+          "qualifier": "execution"
+        },
+        {
+          "objectId": "request:2",
+          "qualifier": "request"
+        }
+      ]
+    },
+    {
+      "id": "event:24",
+      "type": "History.Assembled",
+      "time": "2026-09-18T17:51:24.863694+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "history:3",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "prompt:3",
+          "qualifier": "prompt"
+        }
+      ]
+    },
+    {
+      "id": "event:25",
+      "type": "Turn.Started",
+      "time": "2026-09-18T17:51:24.863800+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "turn:3",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "prompt:3",
+          "qualifier": "prompt"
+        }
+      ]
+    },
+    {
+      "id": "event:26",
+      "type": "Prompt.Submitted",
+      "time": "2026-09-18T17:51:24.863946+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "prompt:3",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "turn:3",
+          "qualifier": "turn"
+        }
+      ]
+    },
+    {
+      "id": "event:27",
+      "type": "Response.Received",
+      "time": "2026-09-18T17:51:26.207279+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "response:3",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "turn:3",
+          "qualifier": "turn"
+        }
+      ]
+    },
+    {
+      "id": "event:28",
+      "type": "Turn.Finished",
+      "time": "2026-09-18T17:51:26.213186+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "turn:3",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "response:3",
+          "qualifier": "response"
+        }
+      ]
+    },
+    {
+      "id": "event:29",
+      "type": "ActionRequest.Dispatched",
+      "time": "2026-09-18T17:51:26.213535+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "request:3",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "turn:3",
+          "qualifier": "turn"
+        }
+      ]
+    },
+    {
+      "id": "event:30",
+      "type": "Execution.Started",
+      "time": "2026-09-18T17:51:26.213808+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "execution:3",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "request:3",
+          "qualifier": "request"
+        }
+      ]
+    },
+    {
+      "id": "event:31",
+      "type": "Execution.Finished",
+      "time": "2026-09-18T17:51:26.214354+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "execution:3",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "request:3",
+          "qualifier": "request"
+        },
+        {
+          "objectId": "sailing:F02-C",
+          "qualifier": "process_object"
+        }
+      ]
+    },
+    {
+      "id": "event:32",
+      "type": "ActionResult.Received",
+      "time": "2026-09-18T17:51:26.214580+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "result:3",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "execution:3",
+          "qualifier": "execution"
+        },
+        {
+          "objectId": "request:3",
+          "qualifier": "request"
+        }
+      ]
+    },
+    {
+      "id": "event:33",
+      "type": "History.Assembled",
+      "time": "2026-09-18T17:51:26.253939+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "history:4",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "prompt:4",
+          "qualifier": "prompt"
+        }
+      ]
+    },
+    {
+      "id": "event:34",
+      "type": "Turn.Started",
+      "time": "2026-09-18T17:51:26.254139+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "turn:4",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "prompt:4",
+          "qualifier": "prompt"
+        }
+      ]
+    },
+    {
+      "id": "event:35",
+      "type": "Prompt.Submitted",
+      "time": "2026-09-18T17:51:26.254280+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "prompt:4",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "turn:4",
+          "qualifier": "turn"
+        }
+      ]
+    },
+    {
+      "id": "event:36",
+      "type": "Response.Received",
+      "time": "2026-09-18T17:51:27.644495+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "response:4",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "turn:4",
+          "qualifier": "turn"
+        }
+      ]
+    },
+    {
+      "id": "event:37",
+      "type": "Turn.Finished",
+      "time": "2026-09-18T17:51:27.650466+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "turn:4",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "response:4",
+          "qualifier": "response"
+        }
+      ]
+    },
+    {
+      "id": "event:38",
+      "type": "ActionRequest.Dispatched",
+      "time": "2026-09-18T17:51:27.650859+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "request:4",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "turn:4",
+          "qualifier": "turn"
+        }
+      ]
+    },
+    {
+      "id": "event:39",
+      "type": "Execution.Started",
+      "time": "2026-09-18T17:51:27.651120+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "execution:4",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "request:4",
+          "qualifier": "request"
+        }
+      ]
+    },
+    {
+      "id": "event:40",
+      "type": "Execution.Finished",
+      "time": "2026-09-18T17:51:27.651689+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "execution:4",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "request:4",
+          "qualifier": "request"
+        },
+        {
+          "objectId": "sailing:F02-A",
+          "qualifier": "process_object"
+        }
+      ]
+    },
+    {
+      "id": "event:41",
+      "type": "ActionResult.Received",
+      "time": "2026-09-18T17:51:27.652068+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "result:4",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "execution:4",
+          "qualifier": "execution"
+        },
+        {
+          "objectId": "request:4",
+          "qualifier": "request"
+        }
+      ]
+    },
+    {
+      "id": "event:42",
+      "type": "History.Assembled",
+      "time": "2026-09-18T17:51:27.689891+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "history:5",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "prompt:5",
+          "qualifier": "prompt"
+        }
+      ]
+    },
+    {
+      "id": "event:43",
+      "type": "Turn.Started",
+      "time": "2026-09-18T17:51:27.690016+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "turn:5",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "prompt:5",
+          "qualifier": "prompt"
+        }
+      ]
+    },
+    {
+      "id": "event:44",
+      "type": "Prompt.Submitted",
+      "time": "2026-09-18T17:51:27.690157+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "prompt:5",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "turn:5",
+          "qualifier": "turn"
+        }
+      ]
+    },
+    {
+      "id": "event:45",
+      "type": "Response.Received",
+      "time": "2026-09-18T17:51:29.487586+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "response:5",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "turn:5",
+          "qualifier": "turn"
+        }
+      ]
+    },
+    {
+      "id": "event:46",
+      "type": "Turn.Finished",
+      "time": "2026-09-18T17:51:29.493125+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "turn:5",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "response:5",
+          "qualifier": "response"
+        }
+      ]
+    },
+    {
+      "id": "event:47",
+      "type": "ActionRequest.Dispatched",
+      "time": "2026-09-18T17:51:29.493596+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "request:5",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "turn:5",
+          "qualifier": "turn"
+        }
+      ]
+    },
+    {
+      "id": "event:48",
+      "type": "Execution.Started",
+      "time": "2026-09-18T17:51:29.493893+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "execution:5",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "request:5",
+          "qualifier": "request"
+        }
+      ]
+    },
+    {
+      "id": "event:49",
+      "type": "Execution.Finished",
+      "time": "2026-09-18T17:51:29.494643+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "execution:5",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "request:5",
+          "qualifier": "request"
+        },
+        {
+          "objectId": "order:F02",
+          "qualifier": "process_object"
+        },
+        {
+          "objectId": "sailing:F02-B",
+          "qualifier": "process_object"
+        }
+      ]
+    },
+    {
+      "id": "event:50",
+      "type": "ActionResult.Received",
+      "time": "2026-09-18T17:51:29.494963+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "result:5",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "execution:5",
+          "qualifier": "execution"
+        },
+        {
+          "objectId": "request:5",
+          "qualifier": "request"
+        }
+      ]
+    },
+    {
+      "id": "event:51",
+      "type": "History.Assembled",
+      "time": "2026-09-18T17:51:29.534230+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "history:6",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "prompt:6",
+          "qualifier": "prompt"
+        }
+      ]
+    },
+    {
+      "id": "event:52",
+      "type": "Turn.Started",
+      "time": "2026-09-18T17:51:29.534366+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "turn:6",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "prompt:6",
+          "qualifier": "prompt"
+        }
+      ]
+    },
+    {
+      "id": "event:53",
+      "type": "Prompt.Submitted",
+      "time": "2026-09-18T17:51:29.534516+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "prompt:6",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "turn:6",
+          "qualifier": "turn"
+        }
+      ]
+    },
+    {
+      "id": "event:54",
+      "type": "Response.Received",
+      "time": "2026-09-18T17:51:31.038673+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "response:6",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "turn:6",
+          "qualifier": "turn"
+        }
+      ]
+    },
+    {
+      "id": "event:55",
+      "type": "Turn.Finished",
+      "time": "2026-09-18T17:51:31.052275+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "turn:6",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "response:6",
+          "qualifier": "response"
+        }
+      ]
+    },
+    {
+      "id": "event:56",
+      "type": "ActionRequest.Dispatched",
+      "time": "2026-09-18T17:51:31.053326+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "request:6",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "turn:6",
+          "qualifier": "turn"
+        }
+      ]
+    },
+    {
+      "id": "event:57",
+      "type": "Execution.Started",
+      "time": "2026-09-18T17:51:31.053784+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "execution:6",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "request:6",
+          "qualifier": "request"
+        }
+      ]
+    },
+    {
+      "id": "event:58",
+      "type": "Execution.Finished",
+      "time": "2026-09-18T17:51:31.054656+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "execution:6",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "request:6",
+          "qualifier": "request"
+        },
+        {
+          "objectId": "sailing:F02-B",
+          "qualifier": "process_object"
+        }
+      ]
+    },
+    {
+      "id": "event:59",
+      "type": "ActionResult.Received",
+      "time": "2026-09-18T17:51:31.055023+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "result:6",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "execution:6",
+          "qualifier": "execution"
+        },
+        {
+          "objectId": "request:6",
+          "qualifier": "request"
+        }
+      ]
+    },
+    {
+      "id": "event:60",
+      "type": "History.Assembled",
+      "time": "2026-09-18T17:51:31.099191+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "history:7",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "prompt:7",
+          "qualifier": "prompt"
+        }
+      ]
+    },
+    {
+      "id": "event:61",
+      "type": "Turn.Started",
+      "time": "2026-09-18T17:51:31.099456+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "turn:7",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "prompt:7",
+          "qualifier": "prompt"
+        }
+      ]
+    },
+    {
+      "id": "event:62",
+      "type": "Prompt.Submitted",
+      "time": "2026-09-18T17:51:31.099676+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "prompt:7",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "turn:7",
+          "qualifier": "turn"
+        }
+      ]
+    },
+    {
+      "id": "event:63",
+      "type": "Response.Received",
+      "time": "2026-09-18T17:51:32.976143+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "response:7",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "turn:7",
+          "qualifier": "turn"
+        }
+      ]
+    },
+    {
+      "id": "event:64",
+      "type": "Turn.Finished",
+      "time": "2026-09-18T17:51:32.990234+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "turn:7",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "response:7",
+          "qualifier": "response"
+        }
+      ]
+    },
+    {
+      "id": "event:65",
+      "type": "ActionRequest.Dispatched",
+      "time": "2026-09-18T17:51:32.991034+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "request:7",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "turn:7",
+          "qualifier": "turn"
+        }
+      ]
+    },
+    {
+      "id": "event:66",
+      "type": "Execution.Started",
+      "time": "2026-09-18T17:51:32.991496+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "execution:7",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "request:7",
+          "qualifier": "request"
+        }
+      ]
+    },
+    {
+      "id": "event:67",
+      "type": "Execution.Finished",
+      "time": "2026-09-18T17:51:32.992842+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "execution:7",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "request:7",
+          "qualifier": "request"
+        },
+        {
+          "objectId": "order:F02",
+          "qualifier": "process_object"
+        },
+        {
+          "objectId": "sailing:F02-A",
+          "qualifier": "process_object"
+        }
+      ]
+    },
+    {
+      "id": "event:68",
+      "type": "ActionResult.Received",
+      "time": "2026-09-18T17:51:32.993312+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "result:7",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "execution:7",
+          "qualifier": "execution"
+        },
+        {
+          "objectId": "request:7",
+          "qualifier": "request"
+        }
+      ]
+    },
+    {
+      "id": "event:69",
+      "type": "History.Assembled",
+      "time": "2026-09-18T17:51:33.037310+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "history:8",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "prompt:8",
+          "qualifier": "prompt"
+        }
+      ]
+    },
+    {
+      "id": "event:70",
+      "type": "Turn.Started",
+      "time": "2026-09-18T17:51:33.037566+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "turn:8",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "prompt:8",
+          "qualifier": "prompt"
+        }
+      ]
+    },
+    {
+      "id": "event:71",
+      "type": "Prompt.Submitted",
+      "time": "2026-09-18T17:51:33.037745+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "prompt:8",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "turn:8",
+          "qualifier": "turn"
+        }
+      ]
+    },
+    {
+      "id": "event:72",
+      "type": "Response.Received",
+      "time": "2026-09-18T17:51:34.617341+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "response:8",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "turn:8",
+          "qualifier": "turn"
+        }
+      ]
+    },
+    {
+      "id": "event:73",
+      "type": "Turn.Finished",
+      "time": "2026-09-18T17:51:34.631655+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "turn:8",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "response:8",
+          "qualifier": "response"
+        }
+      ]
+    },
+    {
+      "id": "event:74",
+      "type": "ActionRequest.Dispatched",
+      "time": "2026-09-18T17:51:34.633219+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "request:8",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "turn:8",
+          "qualifier": "turn"
+        }
+      ]
+    },
+    {
+      "id": "event:75",
+      "type": "Execution.Started",
+      "time": "2026-09-18T17:51:34.633685+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "execution:8",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "request:8",
+          "qualifier": "request"
+        }
+      ]
+    },
+    {
+      "id": "event:76",
+      "type": "Execution.Finished",
+      "time": "2026-09-18T17:51:34.634594+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "execution:8",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "request:8",
+          "qualifier": "request"
+        },
+        {
+          "objectId": "sailing:F02-A",
+          "qualifier": "process_object"
+        }
+      ]
+    },
+    {
+      "id": "event:77",
+      "type": "ActionResult.Received",
+      "time": "2026-09-18T17:51:34.634915+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "result:8",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "execution:8",
+          "qualifier": "execution"
+        },
+        {
+          "objectId": "request:8",
+          "qualifier": "request"
+        }
+      ]
+    },
+    {
+      "id": "event:78",
+      "type": "History.Assembled",
+      "time": "2026-09-18T17:51:34.679979+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "history:9",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "prompt:9",
+          "qualifier": "prompt"
+        }
+      ]
+    },
+    {
+      "id": "event:79",
+      "type": "Turn.Started",
+      "time": "2026-09-18T17:51:34.680167+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "turn:9",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "prompt:9",
+          "qualifier": "prompt"
+        }
+      ]
+    },
+    {
+      "id": "event:80",
+      "type": "Prompt.Submitted",
+      "time": "2026-09-18T17:51:34.680457+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "prompt:9",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "turn:9",
+          "qualifier": "turn"
+        }
+      ]
+    },
+    {
+      "id": "event:81",
+      "type": "Response.Received",
+      "time": "2026-09-18T17:51:37.694097+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "response:9",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "turn:9",
+          "qualifier": "turn"
+        }
+      ]
+    },
+    {
+      "id": "event:82",
+      "type": "Turn.Finished",
+      "time": "2026-09-18T17:51:37.706665+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "turn:9",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "response:9",
+          "qualifier": "response"
+        }
+      ]
+    },
+    {
+      "id": "event:83",
+      "type": "ActionRequest.Dispatched",
+      "time": "2026-09-18T17:51:37.707879+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "request:9",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "turn:9",
+          "qualifier": "turn"
+        }
+      ]
+    },
+    {
+      "id": "event:84",
+      "type": "Execution.Started",
+      "time": "2026-09-18T17:51:37.708477+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "execution:9",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "request:9",
+          "qualifier": "request"
+        }
+      ]
+    },
+    {
+      "id": "event:85",
+      "type": "ProcessObject.StateChanged",
+      "time": "2026-09-18T17:51:37.710719+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "order:F02",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "execution:9",
+          "qualifier": "execution"
+        }
+      ]
+    },
+    {
+      "id": "event:86",
+      "type": "Execution.Finished",
+      "time": "2026-09-18T17:51:37.711098+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "execution:9",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "request:9",
+          "qualifier": "request"
+        },
+        {
+          "objectId": "order:F02",
+          "qualifier": "process_object"
+        }
+      ]
+    },
+    {
+      "id": "event:87",
+      "type": "ActionResult.Received",
+      "time": "2026-09-18T17:51:37.711484+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "result:9",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "execution:9",
+          "qualifier": "execution"
+        },
+        {
+          "objectId": "request:9",
+          "qualifier": "request"
+        }
+      ]
+    },
+    {
+      "id": "event:88",
+      "type": "History.Assembled",
+      "time": "2026-09-18T17:51:37.753661+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "history:10",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "prompt:10",
+          "qualifier": "prompt"
+        }
+      ]
+    },
+    {
+      "id": "event:89",
+      "type": "Turn.Started",
+      "time": "2026-09-18T17:51:37.753822+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "turn:10",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "prompt:10",
+          "qualifier": "prompt"
+        }
+      ]
+    },
+    {
+      "id": "event:90",
+      "type": "Prompt.Submitted",
+      "time": "2026-09-18T17:51:37.753994+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "prompt:10",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "turn:10",
+          "qualifier": "turn"
+        }
+      ]
+    },
+    {
+      "id": "event:91",
+      "type": "Response.Received",
+      "time": "2026-09-18T17:51:41.057966+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "response:10",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "turn:10",
+          "qualifier": "turn"
+        }
+      ]
+    },
+    {
+      "id": "event:92",
+      "type": "Turn.Finished",
+      "time": "2026-09-18T17:51:41.070562+00:00",
+      "attributes": [],
+      "relationships": [
+        {
+          "objectId": "turn:10",
+          "qualifier": "subject"
+        },
+        {
+          "objectId": "response:10",
+          "qualifier": "response"
+        }
+      ]
+    }
+  ]
+}

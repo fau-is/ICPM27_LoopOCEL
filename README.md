@@ -7,10 +7,12 @@ Research artifact for the paper
 > Friedrich-Alexander University Erlangen-Nuremberg, Nuremberg, Bavaria, Germany
 > Submitted to the 8th International Conference on Process Mining (ICPM 2027).
 
-This repository contains the **experiment code**: the simulation runtimes, the
+This repository contains the **experiment code** — the simulation runtimes, the
 converters that construct LoopOCEL logs, the verifiers that check those logs
 against the captured evidence, the analysis and audit scripts, their test
-suites, the sequence-view package, and the generator of the results figure.
+suites, the sequence-view package and the generator of the results figure — and
+the **minimal data** needed to re-run the reconstruction check and recompute the
+context-ablation tables.
 
 ## Layout
 
@@ -151,6 +153,32 @@ result files, which are not part of this repository.
 | Replication table | `experiments/freight_replication_round5/analyze.py` |
 | Temperature table and treatment audit | `experiments/freight_temperature_round6/analyze.py`, `audit_treatment.py` |
 | Sequence-view corpus check | `tests/validate_sequence_corpus.py` |
+
+## Released data
+
+| Path | Contents |
+|---|---|
+| `results/freight-round1/gemma-04/` | the primary witness trajectory: constructed OCEL log, provider capture, harness oracle, service journal, protocol and run result |
+| `results/freight-ablation-round3/cases/` | the twenty authored case definitions of the context-ablation study |
+| `results/freight-ablation-round3/trajectories/` | per trajectory: the constructed OCEL log and the three sidecars the analysis reads (`protocol.json`, `run-result.json`, `decision-index.json`) |
+
+Re-run the reconstruction check on the witness:
+
+```sh
+python experiments/freight_round1/verify.py results/freight-round1/gemma-04 --output <out-dir>
+```
+
+Recompute the context-ablation tables. The study protocol is not shipped; write
+it first from the released case definitions, which needs no model calls:
+
+```sh
+python experiments/freight_ablation_round3/run.py prepare results/freight-ablation-round3
+python experiments/freight_ablation_round3/analyze.py results/freight-ablation-round3 --output <out-dir>
+```
+
+Raw provider captures, service journals and per-trajectory verification receipts
+of the ablation study are not included; the released verifier regenerates
+receipts from a trajectory that has its capture.
 
 ## Reproducibility scope
 

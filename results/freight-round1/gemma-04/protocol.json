@@ -1,0 +1,214 @@
+{
+  "status": "running",
+  "started_at": "2026-09-18T16:56:05.667882+00:00",
+  "model": "gemma-4-E4B-it-QAT-Q4",
+  "no_ablation": true,
+  "history": "append-only; no compression",
+  "max_turns": 10,
+  "task": "book and report freight status",
+  "schema": {
+    "oneOf": [
+      {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "get_order"
+            ]
+          },
+          "arguments": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "order_id": {
+                "type": "string",
+                "enum": [
+                  "order:O1"
+                ]
+              }
+            },
+            "required": [
+              "order_id"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "arguments"
+        ]
+      },
+      {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "list_vessels"
+            ]
+          },
+          "arguments": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "order_id": {
+                "type": "string",
+                "enum": [
+                  "order:O1"
+                ]
+              }
+            },
+            "required": [
+              "order_id"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "arguments"
+        ]
+      },
+      {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "book_shipment"
+            ]
+          },
+          "arguments": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "order_id": {
+                "type": "string",
+                "enum": [
+                  "order:O1"
+                ]
+              },
+              "vessel_id": {
+                "type": "string",
+                "enum": [
+                  "vessel:VA",
+                  "vessel:VB",
+                  "vessel:VC"
+                ]
+              }
+            },
+            "required": [
+              "order_id",
+              "vessel_id"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "arguments"
+        ]
+      },
+      {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "get_shipment"
+            ]
+          },
+          "arguments": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "shipment_id": {
+                "type": "string",
+                "enum": [
+                  "shipment:S1"
+                ]
+              }
+            },
+            "required": [
+              "shipment_id"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "arguments"
+        ]
+      },
+      {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "record_customer_update"
+            ]
+          },
+          "arguments": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "shipment_id": {
+                "type": "string",
+                "enum": [
+                  "shipment:S1"
+                ]
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "shipment_id",
+              "message"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "arguments"
+        ]
+      },
+      {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "final"
+            ]
+          },
+          "arguments": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "message"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "arguments"
+        ]
+      }
+    ]
+  },
+  "system": "You are a freight forwarder operating a simulated business service.\nComplete the customer's booking and status communication using the tools below.\nChoose one tool request per response, or final when the task is complete. Return\nonly {\"name\":\"tool_name\",\"arguments\":{...}}. Choose the name first and then its\narguments. A customer update is {\"name\":\"record_customer_update\",\"arguments\":\n{\"shipment_id\":\"shipment:S1\",\"message\":\"your truthful update\"}}. After the update\nis confirmed, finish with {\"name\":\"final\",\"arguments\":{\"message\":\"your summary\"}}.\nThere is no top-level message field. Tool descriptions:\n- get_order(order_id): retrieve the order requirements and its customer.\n- list_vessels(order_id): retrieve available sailings for the order route.\n- book_shipment(order_id, vessel_id): book one shipment; requires departure_days\n  strictly greater than earliest_departure_days and arrival_days strictly less\n  than latest_arrival_days, enough capacity and a pending order.\n- get_shipment(shipment_id): retrieve the current shipment and sailing status.\n- record_customer_update(shipment_id, message): store a customer notification in\n  this simulated system. Report the observed current status accurately.\nRead requirements and sailings before booking. After booking inspect shipment\nstatus, record a customer update, then finish. Do not invent tool results, IDs,\nbusiness success or carrier status. Prior messages and tool results remain in\nthe conversation without summarization; reuse their information as needed.\nIdentifiers include their prefixes: order:O1, vessel:VA, vessel:VB, vessel:VC,\nand shipment:S1. Use these exact strings; never drop the prefix.\n",
+  "capture_version": "freight-reference-loop/1",
+  "harness_sha256": "f3ff3d66255dfd82f0fe46f993e8d46a1d3194a287180bd62667717e0f74cfec",
+  "development_revision": 4,
+  "target": "nine-class ontology, sixteen relations; object-family events; EOD retired"
+}
