@@ -161,6 +161,7 @@ result files, which are not part of this repository.
 | `results/freight-round1/gemma-04/` | the primary witness trajectory: constructed OCEL log, provider capture, harness oracle, service journal, protocol and run result |
 | `results/freight-ablation-round3/cases/` | the twenty authored case definitions of the context-ablation study |
 | `results/freight-ablation-round3/trajectories/` | per trajectory: the constructed OCEL log and the three sidecars the analysis reads (`protocol.json`, `run-result.json`, `decision-index.json`) |
+| `results/freight-ablation-round3-skill/trajectories/` | the guidance-extension cohort, same four files per trajectory; its case definitions are derived from the baseline and are not duplicated |
 
 Re-run the reconstruction check on the witness:
 
@@ -174,6 +175,16 @@ it first from the released case definitions, which needs no model calls:
 ```sh
 python experiments/freight_ablation_round3/run.py prepare results/freight-ablation-round3
 python experiments/freight_ablation_round3/analyze.py results/freight-ablation-round3 --output <out-dir>
+```
+
+Recompute the guidance-extension tables. Its protocol and case definitions are
+written from the baseline, again without model calls:
+
+```sh
+python experiments/freight_ablation_round3/skill_run.py prepare results/freight-ablation-round3-skill \
+  --baseline results/freight-ablation-round3
+python experiments/freight_ablation_round3/analyze_skill.py results/freight-ablation-round3-skill \
+  --baseline results/freight-ablation-round3 --output <out-dir>
 ```
 
 Raw provider captures, service journals and per-trajectory verification receipts
