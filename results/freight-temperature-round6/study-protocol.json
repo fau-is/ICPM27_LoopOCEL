@@ -1,0 +1,2492 @@
+{
+  "version": "freight-temperature-inference/1",
+  "frozen_at": "2026-09-19T06:09:16.528292+00:00",
+  "extends": "freight-multiturn-context/1",
+  "providers": [
+    "gemma",
+    "qwen"
+  ],
+  "models": {
+    "gemma": "gemma-4-E4B-it-QAT-Q4",
+    "qwen": "Qwen3-4B-Instruct-2507-BF16"
+  },
+  "disclosure": "narrow",
+  "histories": [
+    "full",
+    "headless"
+  ],
+  "skill": "none",
+  "case_ids": [
+    "F01",
+    "F06",
+    "F11",
+    "F16",
+    "F20"
+  ],
+  "case_index_in_r03": {
+    "F01": 0,
+    "F06": 5,
+    "F11": 10,
+    "F16": 15,
+    "F20": 19
+  },
+  "world_source": "copied from R05's frozen study-protocol.json; identity checked against R03's frozen case specs and restored state hashes",
+  "temperatures": [
+    0.0,
+    0.3,
+    1.0
+  ],
+  "replicates_by_temperature": {
+    "0.0": 1,
+    "0.3": 3,
+    "1.0": 3
+  },
+  "reference_temperature": 0.7,
+  "reference_use": "R05 replicates and R03's original trajectories of the same worlds are reported in their own columns at temperature 0.7 and never pooled with R06 data",
+  "max_turns": 12,
+  "sampling_base": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "top_k": 40,
+    "min_p": 0,
+    "repeat_penalty": 1.0,
+    "max_tokens": 1024,
+    "cache_prompt": false,
+    "reasoning_effort": "none",
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "sampling_override": "temperature only; every other requested setting is R03's",
+  "greedy_note": "llama.cpp treats temperature 0 as greedy decoding, so top_p/top_k/min_p are inert in the 0.0 cells although they remain in the recorded request",
+  "determinism_check": {
+    "world": "F01",
+    "world_rule": "Pre-declared without looking at any outcome: first world in sorted order.",
+    "slots": 4,
+    "temperature": 0.0,
+    "design": "one identical repeat request per provider x history, same seed"
+  },
+  "seed_rule": {
+    "formula": "seed = 610000 + 10000 * temperature_index + 1000 * replicate + case index in R03's 20-case list",
+    "temperature_index": {
+      "0.0": 0,
+      "0.3": 1,
+      "1.0": 2
+    },
+    "per_turn": "Turn t is sampled with seed + t, as in R03 and R05",
+    "matched": "full and headless of one world share the seed within a replicate index; both providers share it as in R03",
+    "seed_base": 610000,
+    "temperature_stride": 10000,
+    "replicate_stride": 1000
+  },
+  "seed_disjointness": {
+    "checked": [
+      "r03",
+      "r05"
+    ],
+    "references": {
+      "r03": {
+        "protocol": "results/freight-ablation-round3/study-protocol.json",
+        "sha256": "29cbc2979e7cb3ab46638bb4e0ded68f1e01f2362c1619e3f17881ae66efd9be",
+        "max_turns": 12,
+        "seeds_compared": 31
+      },
+      "r05": {
+        "protocol": "results/freight-replication-round5/study-protocol.json",
+        "sha256": "861bec97ff980584ff1ce7812595ea23e7e80021ed6b613981492caf8eeda728",
+        "max_turns": 12,
+        "seeds_compared": 155
+      }
+    },
+    "r06_seed_values_used": 217
+  },
+  "blocks": [
+    {
+      "index": 0,
+      "label": "temperature-0-and-determinism",
+      "arms": [
+        [
+          0.0,
+          1
+        ]
+      ]
+    },
+    {
+      "index": 1,
+      "label": "replicate-1",
+      "arms": [
+        [
+          1.0,
+          1
+        ],
+        [
+          0.3,
+          1
+        ]
+      ]
+    },
+    {
+      "index": 2,
+      "label": "replicate-2",
+      "arms": [
+        [
+          1.0,
+          2
+        ],
+        [
+          0.3,
+          2
+        ]
+      ]
+    },
+    {
+      "index": 3,
+      "label": "replicate-3",
+      "arms": [
+        [
+          1.0,
+          3
+        ],
+        [
+          0.3,
+          3
+        ]
+      ]
+    }
+  ],
+  "execution_order": "block by block, shuffled within each block per provider; both providers run concurrently, one request slot each",
+  "budget": {
+    "trajectories": 144,
+    "wall_clock_seconds": 7200,
+    "rule": "A block starts only if elapsed + the longest completed block duration fits the budget. No trajectory starts once the budget is spent. Attempted slots are never deleted or rerun."
+  },
+  "schedule_seed": 2026091906,
+  "trajectories": [
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F01",
+      "case_index": 0,
+      "temperature": 0.0,
+      "replicate": 1,
+      "block": 0,
+      "run_kind": "primary",
+      "seed": 611000,
+      "directory": "trajectories/gemma/narrow-headless/t000/r1/F01"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F06",
+      "case_index": 5,
+      "temperature": 0.0,
+      "replicate": 1,
+      "block": 0,
+      "run_kind": "primary",
+      "seed": 611005,
+      "directory": "trajectories/gemma/narrow-full/t000/r1/F06"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F20",
+      "case_index": 19,
+      "temperature": 0.0,
+      "replicate": 1,
+      "block": 0,
+      "run_kind": "primary",
+      "seed": 611019,
+      "directory": "trajectories/gemma/narrow-full/t000/r1/F20"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F16",
+      "case_index": 15,
+      "temperature": 0.0,
+      "replicate": 1,
+      "block": 0,
+      "run_kind": "primary",
+      "seed": 611015,
+      "directory": "trajectories/gemma/narrow-headless/t000/r1/F16"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F01",
+      "case_index": 0,
+      "temperature": 0.0,
+      "replicate": 1,
+      "block": 0,
+      "run_kind": "determinism_rerun",
+      "seed": 611000,
+      "directory": "trajectories/gemma/narrow-headless/t000/r1-rerun/F01"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F16",
+      "case_index": 15,
+      "temperature": 0.0,
+      "replicate": 1,
+      "block": 0,
+      "run_kind": "primary",
+      "seed": 611015,
+      "directory": "trajectories/gemma/narrow-full/t000/r1/F16"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F11",
+      "case_index": 10,
+      "temperature": 0.0,
+      "replicate": 1,
+      "block": 0,
+      "run_kind": "primary",
+      "seed": 611010,
+      "directory": "trajectories/gemma/narrow-headless/t000/r1/F11"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F01",
+      "case_index": 0,
+      "temperature": 0.0,
+      "replicate": 1,
+      "block": 0,
+      "run_kind": "determinism_rerun",
+      "seed": 611000,
+      "directory": "trajectories/gemma/narrow-full/t000/r1-rerun/F01"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F06",
+      "case_index": 5,
+      "temperature": 0.0,
+      "replicate": 1,
+      "block": 0,
+      "run_kind": "primary",
+      "seed": 611005,
+      "directory": "trajectories/gemma/narrow-headless/t000/r1/F06"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F11",
+      "case_index": 10,
+      "temperature": 0.0,
+      "replicate": 1,
+      "block": 0,
+      "run_kind": "primary",
+      "seed": 611010,
+      "directory": "trajectories/gemma/narrow-full/t000/r1/F11"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F01",
+      "case_index": 0,
+      "temperature": 0.0,
+      "replicate": 1,
+      "block": 0,
+      "run_kind": "primary",
+      "seed": 611000,
+      "directory": "trajectories/gemma/narrow-full/t000/r1/F01"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F20",
+      "case_index": 19,
+      "temperature": 0.0,
+      "replicate": 1,
+      "block": 0,
+      "run_kind": "primary",
+      "seed": 611019,
+      "directory": "trajectories/gemma/narrow-headless/t000/r1/F20"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F11",
+      "case_index": 10,
+      "temperature": 0.0,
+      "replicate": 1,
+      "block": 0,
+      "run_kind": "primary",
+      "seed": 611010,
+      "directory": "trajectories/qwen/narrow-headless/t000/r1/F11"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F16",
+      "case_index": 15,
+      "temperature": 0.0,
+      "replicate": 1,
+      "block": 0,
+      "run_kind": "primary",
+      "seed": 611015,
+      "directory": "trajectories/qwen/narrow-full/t000/r1/F16"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F20",
+      "case_index": 19,
+      "temperature": 0.0,
+      "replicate": 1,
+      "block": 0,
+      "run_kind": "primary",
+      "seed": 611019,
+      "directory": "trajectories/qwen/narrow-headless/t000/r1/F20"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F01",
+      "case_index": 0,
+      "temperature": 0.0,
+      "replicate": 1,
+      "block": 0,
+      "run_kind": "determinism_rerun",
+      "seed": 611000,
+      "directory": "trajectories/qwen/narrow-headless/t000/r1-rerun/F01"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F11",
+      "case_index": 10,
+      "temperature": 0.0,
+      "replicate": 1,
+      "block": 0,
+      "run_kind": "primary",
+      "seed": 611010,
+      "directory": "trajectories/qwen/narrow-full/t000/r1/F11"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F01",
+      "case_index": 0,
+      "temperature": 0.0,
+      "replicate": 1,
+      "block": 0,
+      "run_kind": "primary",
+      "seed": 611000,
+      "directory": "trajectories/qwen/narrow-full/t000/r1/F01"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F20",
+      "case_index": 19,
+      "temperature": 0.0,
+      "replicate": 1,
+      "block": 0,
+      "run_kind": "primary",
+      "seed": 611019,
+      "directory": "trajectories/qwen/narrow-full/t000/r1/F20"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F01",
+      "case_index": 0,
+      "temperature": 0.0,
+      "replicate": 1,
+      "block": 0,
+      "run_kind": "primary",
+      "seed": 611000,
+      "directory": "trajectories/qwen/narrow-headless/t000/r1/F01"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F06",
+      "case_index": 5,
+      "temperature": 0.0,
+      "replicate": 1,
+      "block": 0,
+      "run_kind": "primary",
+      "seed": 611005,
+      "directory": "trajectories/qwen/narrow-headless/t000/r1/F06"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F16",
+      "case_index": 15,
+      "temperature": 0.0,
+      "replicate": 1,
+      "block": 0,
+      "run_kind": "primary",
+      "seed": 611015,
+      "directory": "trajectories/qwen/narrow-headless/t000/r1/F16"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F01",
+      "case_index": 0,
+      "temperature": 0.0,
+      "replicate": 1,
+      "block": 0,
+      "run_kind": "determinism_rerun",
+      "seed": 611000,
+      "directory": "trajectories/qwen/narrow-full/t000/r1-rerun/F01"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F06",
+      "case_index": 5,
+      "temperature": 0.0,
+      "replicate": 1,
+      "block": 0,
+      "run_kind": "primary",
+      "seed": 611005,
+      "directory": "trajectories/qwen/narrow-full/t000/r1/F06"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F16",
+      "case_index": 15,
+      "temperature": 1.0,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 631015,
+      "directory": "trajectories/gemma/narrow-headless/t100/r1/F16"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F01",
+      "case_index": 0,
+      "temperature": 1.0,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 631000,
+      "directory": "trajectories/gemma/narrow-headless/t100/r1/F01"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F01",
+      "case_index": 0,
+      "temperature": 1.0,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 631000,
+      "directory": "trajectories/gemma/narrow-full/t100/r1/F01"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F01",
+      "case_index": 0,
+      "temperature": 0.3,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 621000,
+      "directory": "trajectories/gemma/narrow-full/t030/r1/F01"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F20",
+      "case_index": 19,
+      "temperature": 0.3,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 621019,
+      "directory": "trajectories/gemma/narrow-headless/t030/r1/F20"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F20",
+      "case_index": 19,
+      "temperature": 1.0,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 631019,
+      "directory": "trajectories/gemma/narrow-headless/t100/r1/F20"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F16",
+      "case_index": 15,
+      "temperature": 1.0,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 631015,
+      "directory": "trajectories/gemma/narrow-full/t100/r1/F16"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F16",
+      "case_index": 15,
+      "temperature": 0.3,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 621015,
+      "directory": "trajectories/gemma/narrow-full/t030/r1/F16"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F11",
+      "case_index": 10,
+      "temperature": 0.3,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 621010,
+      "directory": "trajectories/gemma/narrow-headless/t030/r1/F11"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F16",
+      "case_index": 15,
+      "temperature": 0.3,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 621015,
+      "directory": "trajectories/gemma/narrow-headless/t030/r1/F16"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F06",
+      "case_index": 5,
+      "temperature": 0.3,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 621005,
+      "directory": "trajectories/gemma/narrow-full/t030/r1/F06"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F20",
+      "case_index": 19,
+      "temperature": 0.3,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 621019,
+      "directory": "trajectories/gemma/narrow-full/t030/r1/F20"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F06",
+      "case_index": 5,
+      "temperature": 0.3,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 621005,
+      "directory": "trajectories/gemma/narrow-headless/t030/r1/F06"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F06",
+      "case_index": 5,
+      "temperature": 1.0,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 631005,
+      "directory": "trajectories/gemma/narrow-full/t100/r1/F06"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F20",
+      "case_index": 19,
+      "temperature": 1.0,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 631019,
+      "directory": "trajectories/gemma/narrow-full/t100/r1/F20"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F06",
+      "case_index": 5,
+      "temperature": 1.0,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 631005,
+      "directory": "trajectories/gemma/narrow-headless/t100/r1/F06"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F11",
+      "case_index": 10,
+      "temperature": 1.0,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 631010,
+      "directory": "trajectories/gemma/narrow-headless/t100/r1/F11"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F11",
+      "case_index": 10,
+      "temperature": 1.0,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 631010,
+      "directory": "trajectories/gemma/narrow-full/t100/r1/F11"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F01",
+      "case_index": 0,
+      "temperature": 0.3,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 621000,
+      "directory": "trajectories/gemma/narrow-headless/t030/r1/F01"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F11",
+      "case_index": 10,
+      "temperature": 0.3,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 621010,
+      "directory": "trajectories/gemma/narrow-full/t030/r1/F11"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F01",
+      "case_index": 0,
+      "temperature": 1.0,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 631000,
+      "directory": "trajectories/qwen/narrow-headless/t100/r1/F01"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F06",
+      "case_index": 5,
+      "temperature": 0.3,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 621005,
+      "directory": "trajectories/qwen/narrow-headless/t030/r1/F06"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F01",
+      "case_index": 0,
+      "temperature": 1.0,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 631000,
+      "directory": "trajectories/qwen/narrow-full/t100/r1/F01"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F20",
+      "case_index": 19,
+      "temperature": 1.0,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 631019,
+      "directory": "trajectories/qwen/narrow-full/t100/r1/F20"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F01",
+      "case_index": 0,
+      "temperature": 0.3,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 621000,
+      "directory": "trajectories/qwen/narrow-headless/t030/r1/F01"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F11",
+      "case_index": 10,
+      "temperature": 0.3,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 621010,
+      "directory": "trajectories/qwen/narrow-headless/t030/r1/F11"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F11",
+      "case_index": 10,
+      "temperature": 1.0,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 631010,
+      "directory": "trajectories/qwen/narrow-full/t100/r1/F11"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F16",
+      "case_index": 15,
+      "temperature": 1.0,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 631015,
+      "directory": "trajectories/qwen/narrow-full/t100/r1/F16"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F20",
+      "case_index": 19,
+      "temperature": 0.3,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 621019,
+      "directory": "trajectories/qwen/narrow-full/t030/r1/F20"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F06",
+      "case_index": 5,
+      "temperature": 0.3,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 621005,
+      "directory": "trajectories/qwen/narrow-full/t030/r1/F06"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F16",
+      "case_index": 15,
+      "temperature": 0.3,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 621015,
+      "directory": "trajectories/qwen/narrow-headless/t030/r1/F16"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F11",
+      "case_index": 10,
+      "temperature": 1.0,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 631010,
+      "directory": "trajectories/qwen/narrow-headless/t100/r1/F11"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F16",
+      "case_index": 15,
+      "temperature": 0.3,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 621015,
+      "directory": "trajectories/qwen/narrow-full/t030/r1/F16"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F20",
+      "case_index": 19,
+      "temperature": 1.0,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 631019,
+      "directory": "trajectories/qwen/narrow-headless/t100/r1/F20"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F11",
+      "case_index": 10,
+      "temperature": 0.3,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 621010,
+      "directory": "trajectories/qwen/narrow-full/t030/r1/F11"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F06",
+      "case_index": 5,
+      "temperature": 1.0,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 631005,
+      "directory": "trajectories/qwen/narrow-headless/t100/r1/F06"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F16",
+      "case_index": 15,
+      "temperature": 1.0,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 631015,
+      "directory": "trajectories/qwen/narrow-headless/t100/r1/F16"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F20",
+      "case_index": 19,
+      "temperature": 0.3,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 621019,
+      "directory": "trajectories/qwen/narrow-headless/t030/r1/F20"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F06",
+      "case_index": 5,
+      "temperature": 1.0,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 631005,
+      "directory": "trajectories/qwen/narrow-full/t100/r1/F06"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F01",
+      "case_index": 0,
+      "temperature": 0.3,
+      "replicate": 1,
+      "block": 1,
+      "run_kind": "primary",
+      "seed": 621000,
+      "directory": "trajectories/qwen/narrow-full/t030/r1/F01"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F20",
+      "case_index": 19,
+      "temperature": 0.3,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 622019,
+      "directory": "trajectories/gemma/narrow-headless/t030/r2/F20"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F01",
+      "case_index": 0,
+      "temperature": 0.3,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 622000,
+      "directory": "trajectories/gemma/narrow-full/t030/r2/F01"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F16",
+      "case_index": 15,
+      "temperature": 1.0,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 632015,
+      "directory": "trajectories/gemma/narrow-headless/t100/r2/F16"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F16",
+      "case_index": 15,
+      "temperature": 0.3,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 622015,
+      "directory": "trajectories/gemma/narrow-headless/t030/r2/F16"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F20",
+      "case_index": 19,
+      "temperature": 0.3,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 622019,
+      "directory": "trajectories/gemma/narrow-full/t030/r2/F20"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F11",
+      "case_index": 10,
+      "temperature": 1.0,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 632010,
+      "directory": "trajectories/gemma/narrow-headless/t100/r2/F11"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F16",
+      "case_index": 15,
+      "temperature": 0.3,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 622015,
+      "directory": "trajectories/gemma/narrow-full/t030/r2/F16"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F16",
+      "case_index": 15,
+      "temperature": 1.0,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 632015,
+      "directory": "trajectories/gemma/narrow-full/t100/r2/F16"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F20",
+      "case_index": 19,
+      "temperature": 1.0,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 632019,
+      "directory": "trajectories/gemma/narrow-headless/t100/r2/F20"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F06",
+      "case_index": 5,
+      "temperature": 1.0,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 632005,
+      "directory": "trajectories/gemma/narrow-full/t100/r2/F06"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F20",
+      "case_index": 19,
+      "temperature": 1.0,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 632019,
+      "directory": "trajectories/gemma/narrow-full/t100/r2/F20"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F01",
+      "case_index": 0,
+      "temperature": 0.3,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 622000,
+      "directory": "trajectories/gemma/narrow-headless/t030/r2/F01"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F11",
+      "case_index": 10,
+      "temperature": 0.3,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 622010,
+      "directory": "trajectories/gemma/narrow-full/t030/r2/F11"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F11",
+      "case_index": 10,
+      "temperature": 1.0,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 632010,
+      "directory": "trajectories/gemma/narrow-full/t100/r2/F11"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F06",
+      "case_index": 5,
+      "temperature": 1.0,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 632005,
+      "directory": "trajectories/gemma/narrow-headless/t100/r2/F06"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F11",
+      "case_index": 10,
+      "temperature": 0.3,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 622010,
+      "directory": "trajectories/gemma/narrow-headless/t030/r2/F11"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F06",
+      "case_index": 5,
+      "temperature": 0.3,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 622005,
+      "directory": "trajectories/gemma/narrow-full/t030/r2/F06"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F01",
+      "case_index": 0,
+      "temperature": 1.0,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 632000,
+      "directory": "trajectories/gemma/narrow-headless/t100/r2/F01"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F01",
+      "case_index": 0,
+      "temperature": 1.0,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 632000,
+      "directory": "trajectories/gemma/narrow-full/t100/r2/F01"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F06",
+      "case_index": 5,
+      "temperature": 0.3,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 622005,
+      "directory": "trajectories/gemma/narrow-headless/t030/r2/F06"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F01",
+      "case_index": 0,
+      "temperature": 0.3,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 622000,
+      "directory": "trajectories/qwen/narrow-headless/t030/r2/F01"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F11",
+      "case_index": 10,
+      "temperature": 1.0,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 632010,
+      "directory": "trajectories/qwen/narrow-headless/t100/r2/F11"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F01",
+      "case_index": 0,
+      "temperature": 1.0,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 632000,
+      "directory": "trajectories/qwen/narrow-full/t100/r2/F01"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F16",
+      "case_index": 15,
+      "temperature": 0.3,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 622015,
+      "directory": "trajectories/qwen/narrow-headless/t030/r2/F16"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F11",
+      "case_index": 10,
+      "temperature": 1.0,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 632010,
+      "directory": "trajectories/qwen/narrow-full/t100/r2/F11"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F11",
+      "case_index": 10,
+      "temperature": 0.3,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 622010,
+      "directory": "trajectories/qwen/narrow-headless/t030/r2/F11"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F06",
+      "case_index": 5,
+      "temperature": 1.0,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 632005,
+      "directory": "trajectories/qwen/narrow-headless/t100/r2/F06"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F01",
+      "case_index": 0,
+      "temperature": 0.3,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 622000,
+      "directory": "trajectories/qwen/narrow-full/t030/r2/F01"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F20",
+      "case_index": 19,
+      "temperature": 0.3,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 622019,
+      "directory": "trajectories/qwen/narrow-headless/t030/r2/F20"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F11",
+      "case_index": 10,
+      "temperature": 0.3,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 622010,
+      "directory": "trajectories/qwen/narrow-full/t030/r2/F11"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F16",
+      "case_index": 15,
+      "temperature": 0.3,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 622015,
+      "directory": "trajectories/qwen/narrow-full/t030/r2/F16"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F20",
+      "case_index": 19,
+      "temperature": 1.0,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 632019,
+      "directory": "trajectories/qwen/narrow-full/t100/r2/F20"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F20",
+      "case_index": 19,
+      "temperature": 1.0,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 632019,
+      "directory": "trajectories/qwen/narrow-headless/t100/r2/F20"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F20",
+      "case_index": 19,
+      "temperature": 0.3,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 622019,
+      "directory": "trajectories/qwen/narrow-full/t030/r2/F20"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F06",
+      "case_index": 5,
+      "temperature": 1.0,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 632005,
+      "directory": "trajectories/qwen/narrow-full/t100/r2/F06"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F16",
+      "case_index": 15,
+      "temperature": 1.0,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 632015,
+      "directory": "trajectories/qwen/narrow-full/t100/r2/F16"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F06",
+      "case_index": 5,
+      "temperature": 0.3,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 622005,
+      "directory": "trajectories/qwen/narrow-full/t030/r2/F06"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F01",
+      "case_index": 0,
+      "temperature": 1.0,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 632000,
+      "directory": "trajectories/qwen/narrow-headless/t100/r2/F01"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F16",
+      "case_index": 15,
+      "temperature": 1.0,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 632015,
+      "directory": "trajectories/qwen/narrow-headless/t100/r2/F16"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F06",
+      "case_index": 5,
+      "temperature": 0.3,
+      "replicate": 2,
+      "block": 2,
+      "run_kind": "primary",
+      "seed": 622005,
+      "directory": "trajectories/qwen/narrow-headless/t030/r2/F06"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F20",
+      "case_index": 19,
+      "temperature": 1.0,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 633019,
+      "directory": "trajectories/gemma/narrow-full/t100/r3/F20"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F01",
+      "case_index": 0,
+      "temperature": 0.3,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 623000,
+      "directory": "trajectories/gemma/narrow-headless/t030/r3/F01"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F16",
+      "case_index": 15,
+      "temperature": 1.0,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 633015,
+      "directory": "trajectories/gemma/narrow-full/t100/r3/F16"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F11",
+      "case_index": 10,
+      "temperature": 0.3,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 623010,
+      "directory": "trajectories/gemma/narrow-full/t030/r3/F11"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F11",
+      "case_index": 10,
+      "temperature": 0.3,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 623010,
+      "directory": "trajectories/gemma/narrow-headless/t030/r3/F11"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F11",
+      "case_index": 10,
+      "temperature": 1.0,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 633010,
+      "directory": "trajectories/gemma/narrow-headless/t100/r3/F11"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F16",
+      "case_index": 15,
+      "temperature": 1.0,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 633015,
+      "directory": "trajectories/gemma/narrow-headless/t100/r3/F16"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F01",
+      "case_index": 0,
+      "temperature": 0.3,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 623000,
+      "directory": "trajectories/gemma/narrow-full/t030/r3/F01"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F06",
+      "case_index": 5,
+      "temperature": 1.0,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 633005,
+      "directory": "trajectories/gemma/narrow-full/t100/r3/F06"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F06",
+      "case_index": 5,
+      "temperature": 0.3,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 623005,
+      "directory": "trajectories/gemma/narrow-headless/t030/r3/F06"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F01",
+      "case_index": 0,
+      "temperature": 1.0,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 633000,
+      "directory": "trajectories/gemma/narrow-headless/t100/r3/F01"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F06",
+      "case_index": 5,
+      "temperature": 1.0,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 633005,
+      "directory": "trajectories/gemma/narrow-headless/t100/r3/F06"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F20",
+      "case_index": 19,
+      "temperature": 0.3,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 623019,
+      "directory": "trajectories/gemma/narrow-headless/t030/r3/F20"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F11",
+      "case_index": 10,
+      "temperature": 1.0,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 633010,
+      "directory": "trajectories/gemma/narrow-full/t100/r3/F11"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F20",
+      "case_index": 19,
+      "temperature": 1.0,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 633019,
+      "directory": "trajectories/gemma/narrow-headless/t100/r3/F20"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F16",
+      "case_index": 15,
+      "temperature": 0.3,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 623015,
+      "directory": "trajectories/gemma/narrow-headless/t030/r3/F16"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F01",
+      "case_index": 0,
+      "temperature": 1.0,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 633000,
+      "directory": "trajectories/gemma/narrow-full/t100/r3/F01"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F16",
+      "case_index": 15,
+      "temperature": 0.3,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 623015,
+      "directory": "trajectories/gemma/narrow-full/t030/r3/F16"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F06",
+      "case_index": 5,
+      "temperature": 0.3,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 623005,
+      "directory": "trajectories/gemma/narrow-full/t030/r3/F06"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F20",
+      "case_index": 19,
+      "temperature": 0.3,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 623019,
+      "directory": "trajectories/gemma/narrow-full/t030/r3/F20"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F16",
+      "case_index": 15,
+      "temperature": 1.0,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 633015,
+      "directory": "trajectories/qwen/narrow-headless/t100/r3/F16"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F06",
+      "case_index": 5,
+      "temperature": 1.0,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 633005,
+      "directory": "trajectories/qwen/narrow-full/t100/r3/F06"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F11",
+      "case_index": 10,
+      "temperature": 0.3,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 623010,
+      "directory": "trajectories/qwen/narrow-headless/t030/r3/F11"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F11",
+      "case_index": 10,
+      "temperature": 0.3,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 623010,
+      "directory": "trajectories/qwen/narrow-full/t030/r3/F11"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F06",
+      "case_index": 5,
+      "temperature": 0.3,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 623005,
+      "directory": "trajectories/qwen/narrow-headless/t030/r3/F06"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F11",
+      "case_index": 10,
+      "temperature": 1.0,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 633010,
+      "directory": "trajectories/qwen/narrow-full/t100/r3/F11"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F01",
+      "case_index": 0,
+      "temperature": 0.3,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 623000,
+      "directory": "trajectories/qwen/narrow-headless/t030/r3/F01"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F20",
+      "case_index": 19,
+      "temperature": 0.3,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 623019,
+      "directory": "trajectories/qwen/narrow-headless/t030/r3/F20"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F20",
+      "case_index": 19,
+      "temperature": 1.0,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 633019,
+      "directory": "trajectories/qwen/narrow-headless/t100/r3/F20"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F16",
+      "case_index": 15,
+      "temperature": 1.0,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 633015,
+      "directory": "trajectories/qwen/narrow-full/t100/r3/F16"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F06",
+      "case_index": 5,
+      "temperature": 1.0,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 633005,
+      "directory": "trajectories/qwen/narrow-headless/t100/r3/F06"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F11",
+      "case_index": 10,
+      "temperature": 1.0,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 633010,
+      "directory": "trajectories/qwen/narrow-headless/t100/r3/F11"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F20",
+      "case_index": 19,
+      "temperature": 0.3,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 623019,
+      "directory": "trajectories/qwen/narrow-full/t030/r3/F20"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F20",
+      "case_index": 19,
+      "temperature": 1.0,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 633019,
+      "directory": "trajectories/qwen/narrow-full/t100/r3/F20"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F06",
+      "case_index": 5,
+      "temperature": 0.3,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 623005,
+      "directory": "trajectories/qwen/narrow-full/t030/r3/F06"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F16",
+      "case_index": 15,
+      "temperature": 0.3,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 623015,
+      "directory": "trajectories/qwen/narrow-headless/t030/r3/F16"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F01",
+      "case_index": 0,
+      "temperature": 1.0,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 633000,
+      "directory": "trajectories/qwen/narrow-full/t100/r3/F01"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F01",
+      "case_index": 0,
+      "temperature": 1.0,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 633000,
+      "directory": "trajectories/qwen/narrow-headless/t100/r3/F01"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F01",
+      "case_index": 0,
+      "temperature": 0.3,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 623000,
+      "directory": "trajectories/qwen/narrow-full/t030/r3/F01"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F16",
+      "case_index": 15,
+      "temperature": 0.3,
+      "replicate": 3,
+      "block": 3,
+      "run_kind": "primary",
+      "seed": 623015,
+      "directory": "trajectories/qwen/narrow-full/t030/r3/F16"
+    }
+  ],
+  "planned_trajectories": 144,
+  "source_hashes": {
+    "experiments/freight_temperature_round6/run.py": "0d0cfdc79d9e45d8ca0b30022fa673684b7416acce83f5dcf082997882b42bd0",
+    "experiments/freight_ablation_round3/run.py": "6ff5ad07a074a406918e582aee040fd8d399e821e958a86648ef92016a748c30",
+    "experiments/freight_ablation_round3/scenario.py": "5e59b7e9cac3c90f652459f7e3758dc0ecf7a5ce23235f8936633244cbceeb49",
+    "experiments/freight_round1/run.py": "84e42b76dd40983417f978cec777394ef2c51c943c4fad0be472345c26dc9bd6",
+    "experiments/freight_round1/convert.py": "cb980395a07197e37c6ae8f6ef89ee814c6e5f5a4305554ae0a3119553d64cba"
+  },
+  "case_hashes": {
+    "F01": "f0f457f7f1c5c08e47fffab76dc344942eed5f96742e635ab941d29840f52436",
+    "F06": "a6ed487eb0ce7d373acd5e39eeb2e4d37fb1cfceadbd1d98dfd5eace4aa79c09",
+    "F11": "f83f26a973d92091559f5abf29368f5cfe545278e263f8f0c84c5ee2eb5a7023",
+    "F16": "4ead86ed371e29229af3691db89cd6c3c92ef3f9f0ecc0b839fd2b81fa4a5e1e",
+    "F20": "d4910850e51b8225d3a037c6d7aed05e727b0cf521420b689aca767dd81e9d0d"
+  },
+  "landmarks": [
+    "after_first_listing",
+    "after_first_inspection",
+    "first_booking"
+  ],
+  "analysis_scope": "Descriptive only. Five authored worlds; wide bootstrap intervals over worlds. Same-input variability across replicates and between-condition differences are reported side by side and never subtracted.",
+  "freeze_rule": "Determinism re-runs are separate recorded slots and are excluded from the primary cell distributions. Failed, capped and invalid trajectories stay in the record and in the denominators."
+}
