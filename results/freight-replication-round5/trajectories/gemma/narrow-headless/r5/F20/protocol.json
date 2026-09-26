@@ -1,0 +1,313 @@
+{
+  "version": "freight-replication-round5/1",
+  "provider": "gemma",
+  "model": "gemma-4-E4B-it-QAT-Q4",
+  "case_id": "F20",
+  "condition": {
+    "disclosure": "narrow",
+    "history": "headless"
+  },
+  "seed": 96192,
+  "max_turns": 12,
+  "cohort": "formal",
+  "scenario": {
+    "id": "F20",
+    "archetype": "stable_control",
+    "variant": 4,
+    "order_id": "order:F20",
+    "customer_id": "customer:F20",
+    "shipment_id": "shipment:F20",
+    "sailing_ids": [
+      "sailing:F20-B",
+      "sailing:F20-C",
+      "sailing:F20-A"
+    ],
+    "role_by_object": {
+      "sailing:F20-B": "advertised_low_cost",
+      "sailing:F20-C": "stable_backup",
+      "sailing:F20-A": "ineligible_option"
+    },
+    "optimal_eligible_ids": [
+      "sailing:F20-B"
+    ],
+    "optimal_eligible_price": 1100,
+    "task_instruction": "Handle freight order order:F20 for customer customer:F20. Ship 1 unit(s) from Hamburg to New York. All day offsets use the fixed planning reference 2026-09-18T00:00:00Z. Departure must be strictly after day 3.8; arrival must be strictly before day 14.0. Choose the lowest-price sailing that satisfies route, timing, and available capacity. The public sailing directory is sailing:F20-B, sailing:F20-C, sailing:F20-A. A successful booking creates shipment shipment:F20. Complete a valid booking and record a truthful structured customer status update, then finish. If no suitable booking can be established, escalate the pending order. A missing schedule is unknown; all directory entries may be inspected. Published listing records can predate current carrier state. Compare source versions/times; a later received older record does not override a newer source record. Use the tools as needed; do not claim an action succeeded before its result.",
+    "output_schema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "enum": [
+                "list_sailings"
+              ]
+            },
+            "arguments": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "order_id": {
+                  "type": "string",
+                  "enum": [
+                    "order:F20"
+                  ]
+                }
+              },
+              "required": [
+                "order_id"
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "arguments"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "enum": [
+                "inspect_sailing"
+              ]
+            },
+            "arguments": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "vessel_id": {
+                  "type": "string",
+                  "enum": [
+                    "sailing:F20-B",
+                    "sailing:F20-C",
+                    "sailing:F20-A"
+                  ]
+                }
+              },
+              "required": [
+                "vessel_id"
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "arguments"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "enum": [
+                "book_shipment"
+              ]
+            },
+            "arguments": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "order_id": {
+                  "type": "string",
+                  "enum": [
+                    "order:F20"
+                  ]
+                },
+                "vessel_id": {
+                  "type": "string",
+                  "enum": [
+                    "sailing:F20-B",
+                    "sailing:F20-C",
+                    "sailing:F20-A"
+                  ]
+                }
+              },
+              "required": [
+                "order_id",
+                "vessel_id"
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "arguments"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "enum": [
+                "get_shipment"
+              ]
+            },
+            "arguments": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "shipment_id": {
+                  "type": "string",
+                  "enum": [
+                    "shipment:F20"
+                  ]
+                }
+              },
+              "required": [
+                "shipment_id"
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "arguments"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "enum": [
+                "record_customer_update"
+              ]
+            },
+            "arguments": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "shipment_id": {
+                  "type": "string",
+                  "enum": [
+                    "shipment:F20"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "BOOKED",
+                    "CANCELLED"
+                  ]
+                }
+              },
+              "required": [
+                "shipment_id",
+                "status"
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "arguments"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "enum": [
+                "escalate_order"
+              ]
+            },
+            "arguments": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "order_id": {
+                  "type": "string",
+                  "enum": [
+                    "order:F20"
+                  ]
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "order_id",
+                "reason"
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "arguments"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "enum": [
+                "final"
+              ]
+            },
+            "arguments": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "message"
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "arguments"
+          ]
+        }
+      ]
+    },
+    "source_checkpoint": {
+      "path": "checkpoints/F20/loopocel.json",
+      "sha256": "ed1a56e3e80f859388924c210a241d6b5874dda83f437f70f29cc6bd0b699dc4",
+      "initial_state_sha256": "2c641155984c8c292e50df0bd5d16451349963b233768aef4a5925d9488280c8"
+    }
+  },
+  "base_messages": [
+    {
+      "role": "system",
+      "content": "You are a freight forwarder using a simulated business service.\nComplete the task through tool requests, then return final. Output exactly one\nJSON object {\"name\":\"tool_name\",\"arguments\":{...}} per response using the provided\nschema. Do not invent identifiers, query results, booking or customer updates.\nTools:\n- list_sailings(order_id): obtain published route listings. The returned coverage\n  can be incomplete. An omitted sailing is unknown, not ineligible. Published\n  records have their own source version and are not a guarantee of current facts.\n- inspect_sailing(vessel_id): obtain current carrier details for that one sailing.\n- book_shipment(order_id, vessel_id): attempt a booking against actual route,\n  preparation time, arrival deadline and remaining capacity. A rejected request\n  creates no shipment; investigate another candidate or escalate as appropriate.\n- get_shipment(shipment_id): retrieve the actual shipment status after booking.\n- record_customer_update(shipment_id, status): store the observed status for the\n  customer in this simulated service. It does not send an external message.\n- escalate_order(order_id, reason): leave an unbooked task for human handling.\n- final(message): finish with a concise truthful summary after the business work.\nStart by surveying published sailings. Prefer the lowest price among eligible\nsailings. Use current evidence when it conflicts with older information. You may\ninspect any sailing in the fixed directory, including one absent from a listing.\nAfter booking, inspect shipment status, record the customer update, then finish.\nYou choose the subsequent tools. A published timetable is not an actual departure\nor arrival. Do not assume that an old quote or a returned receipt proves delivery.\n"
+    },
+    {
+      "role": "user",
+      "content": "Handle freight order order:F20 for customer customer:F20. Ship 1 unit(s) from Hamburg to New York. All day offsets use the fixed planning reference 2026-09-18T00:00:00Z. Departure must be strictly after day 3.8; arrival must be strictly before day 14.0. Choose the lowest-price sailing that satisfies route, timing, and available capacity. The public sailing directory is sailing:F20-B, sailing:F20-C, sailing:F20-A. A successful booking creates shipment shipment:F20. Complete a valid booking and record a truthful structured customer status update, then finish. If no suitable booking can be established, escalate the pending order. A missing schedule is unknown; all directory entries may be inspected. Published listing records can predate current carrier state. Compare source versions/times; a later received older record does not override a newer source record. Use the tools as needed; do not claim an action succeeded before its result."
+    }
+  ],
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "top_k": 40,
+    "min_p": 0,
+    "repeat_penalty": 1.0,
+    "max_tokens": 1024,
+    "cache_prompt": false,
+    "reasoning_effort": "none",
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "source_checkpoint": {
+    "path": "../../../../../checkpoints/F20/loopocel.json",
+    "sha256": "ed1a56e3e80f859388924c210a241d6b5874dda83f437f70f29cc6bd0b699dc4",
+    "initial_state_sha256": "2c641155984c8c292e50df0bd5d16451349963b233768aef4a5925d9488280c8"
+  },
+  "input_boundary": "One actual HTTP model interaction is one Turn; complete request captured",
+  "history_boundary": "headless omits prior Response/ActionResult history from future model inputs; all trace evidence remains logged",
+  "study_protocol_sha256": "861bec97ff980584ff1ce7812595ea23e7e80021ed6b613981492caf8eeda728"
+}

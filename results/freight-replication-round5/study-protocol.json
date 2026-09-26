@@ -1,0 +1,1451 @@
+{
+  "version": "freight-replication-round5/1",
+  "frozen_at": "2026-09-19T05:30:28.923459+00:00",
+  "separate_study": "R05 is a new study with its own identifier and root. It is not a resumption of R03; R03 files and hash guards are read-only and untouched.",
+  "providers": [
+    "gemma",
+    "qwen"
+  ],
+  "models": {
+    "gemma": "gemma-4-E4B-it-QAT-Q4",
+    "qwen": "Qwen3-4B-Instruct-2507-BF16"
+  },
+  "disclosure": "narrow",
+  "skill": "none",
+  "histories": [
+    "full",
+    "headless"
+  ],
+  "world_rule": "First case id of each archetype in authored order, plus the last case id overall.",
+  "case_ids": [
+    "F01",
+    "F06",
+    "F11",
+    "F16",
+    "F20"
+  ],
+  "case_archetypes": {
+    "F01": "departure_advanced",
+    "F06": "arrival_delayed",
+    "F11": "capacity_exhausted",
+    "F16": "stable_control",
+    "F20": "stable_control"
+  },
+  "replicates": 5,
+  "planned_trajectories": 100,
+  "seed_rule": {
+    "r03": "seed = 91173 + case index in R03's 20-case list; Turn t is sampled with seed + t",
+    "r05": "seed = 91173 + case index + 1000 * replicate, replicate in 1..5; Turn t uses seed + t",
+    "matched": "full and headless of one world, replicate and provider share the seed, as in R03",
+    "r03_seed_base": 91173,
+    "replicate_offset": 1000
+  },
+  "seed_separation": {
+    "turn_seed_span": {
+      "0": [
+        91174,
+        91204
+      ],
+      "1": [
+        92174,
+        92204
+      ],
+      "2": [
+        93174,
+        93204
+      ],
+      "3": [
+        94174,
+        94204
+      ],
+      "4": [
+        95174,
+        95204
+      ],
+      "5": [
+        96174,
+        96204
+      ]
+    },
+    "r03_is_replicate_index_0": true,
+    "rule": "No R05 slot seed, and no R05 Turn seed, equals any R03 seed for the same slot."
+  },
+  "schedule_seed": 19092026,
+  "trajectories": [
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F20",
+      "replicate": 1,
+      "seed": 92192,
+      "r03_seed": 91192,
+      "directory": "trajectories/gemma/narrow-full/r1/F20"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F11",
+      "replicate": 1,
+      "seed": 92183,
+      "r03_seed": 91183,
+      "directory": "trajectories/gemma/narrow-full/r1/F11"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F16",
+      "replicate": 1,
+      "seed": 92188,
+      "r03_seed": 91188,
+      "directory": "trajectories/gemma/narrow-headless/r1/F16"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F01",
+      "replicate": 1,
+      "seed": 92173,
+      "r03_seed": 91173,
+      "directory": "trajectories/gemma/narrow-full/r1/F01"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F16",
+      "replicate": 1,
+      "seed": 92188,
+      "r03_seed": 91188,
+      "directory": "trajectories/gemma/narrow-full/r1/F16"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F06",
+      "replicate": 1,
+      "seed": 92178,
+      "r03_seed": 91178,
+      "directory": "trajectories/gemma/narrow-full/r1/F06"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F11",
+      "replicate": 1,
+      "seed": 92183,
+      "r03_seed": 91183,
+      "directory": "trajectories/gemma/narrow-headless/r1/F11"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F20",
+      "replicate": 1,
+      "seed": 92192,
+      "r03_seed": 91192,
+      "directory": "trajectories/gemma/narrow-headless/r1/F20"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F06",
+      "replicate": 1,
+      "seed": 92178,
+      "r03_seed": 91178,
+      "directory": "trajectories/gemma/narrow-headless/r1/F06"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F01",
+      "replicate": 1,
+      "seed": 92173,
+      "r03_seed": 91173,
+      "directory": "trajectories/gemma/narrow-headless/r1/F01"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F01",
+      "replicate": 1,
+      "seed": 92173,
+      "r03_seed": 91173,
+      "directory": "trajectories/qwen/narrow-headless/r1/F01"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F06",
+      "replicate": 1,
+      "seed": 92178,
+      "r03_seed": 91178,
+      "directory": "trajectories/qwen/narrow-headless/r1/F06"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F11",
+      "replicate": 1,
+      "seed": 92183,
+      "r03_seed": 91183,
+      "directory": "trajectories/qwen/narrow-headless/r1/F11"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F11",
+      "replicate": 1,
+      "seed": 92183,
+      "r03_seed": 91183,
+      "directory": "trajectories/qwen/narrow-full/r1/F11"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F16",
+      "replicate": 1,
+      "seed": 92188,
+      "r03_seed": 91188,
+      "directory": "trajectories/qwen/narrow-full/r1/F16"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F20",
+      "replicate": 1,
+      "seed": 92192,
+      "r03_seed": 91192,
+      "directory": "trajectories/qwen/narrow-full/r1/F20"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F06",
+      "replicate": 1,
+      "seed": 92178,
+      "r03_seed": 91178,
+      "directory": "trajectories/qwen/narrow-full/r1/F06"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F16",
+      "replicate": 1,
+      "seed": 92188,
+      "r03_seed": 91188,
+      "directory": "trajectories/qwen/narrow-headless/r1/F16"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F20",
+      "replicate": 1,
+      "seed": 92192,
+      "r03_seed": 91192,
+      "directory": "trajectories/qwen/narrow-headless/r1/F20"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F01",
+      "replicate": 1,
+      "seed": 92173,
+      "r03_seed": 91173,
+      "directory": "trajectories/qwen/narrow-full/r1/F01"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F16",
+      "replicate": 2,
+      "seed": 93188,
+      "r03_seed": 91188,
+      "directory": "trajectories/gemma/narrow-full/r2/F16"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F01",
+      "replicate": 2,
+      "seed": 93173,
+      "r03_seed": 91173,
+      "directory": "trajectories/gemma/narrow-headless/r2/F01"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F01",
+      "replicate": 2,
+      "seed": 93173,
+      "r03_seed": 91173,
+      "directory": "trajectories/gemma/narrow-full/r2/F01"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F06",
+      "replicate": 2,
+      "seed": 93178,
+      "r03_seed": 91178,
+      "directory": "trajectories/gemma/narrow-full/r2/F06"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F20",
+      "replicate": 2,
+      "seed": 93192,
+      "r03_seed": 91192,
+      "directory": "trajectories/gemma/narrow-full/r2/F20"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F16",
+      "replicate": 2,
+      "seed": 93188,
+      "r03_seed": 91188,
+      "directory": "trajectories/gemma/narrow-headless/r2/F16"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F11",
+      "replicate": 2,
+      "seed": 93183,
+      "r03_seed": 91183,
+      "directory": "trajectories/gemma/narrow-full/r2/F11"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F06",
+      "replicate": 2,
+      "seed": 93178,
+      "r03_seed": 91178,
+      "directory": "trajectories/gemma/narrow-headless/r2/F06"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F11",
+      "replicate": 2,
+      "seed": 93183,
+      "r03_seed": 91183,
+      "directory": "trajectories/gemma/narrow-headless/r2/F11"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F20",
+      "replicate": 2,
+      "seed": 93192,
+      "r03_seed": 91192,
+      "directory": "trajectories/gemma/narrow-headless/r2/F20"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F20",
+      "replicate": 2,
+      "seed": 93192,
+      "r03_seed": 91192,
+      "directory": "trajectories/qwen/narrow-full/r2/F20"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F11",
+      "replicate": 2,
+      "seed": 93183,
+      "r03_seed": 91183,
+      "directory": "trajectories/qwen/narrow-full/r2/F11"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F01",
+      "replicate": 2,
+      "seed": 93173,
+      "r03_seed": 91173,
+      "directory": "trajectories/qwen/narrow-headless/r2/F01"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F01",
+      "replicate": 2,
+      "seed": 93173,
+      "r03_seed": 91173,
+      "directory": "trajectories/qwen/narrow-full/r2/F01"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F20",
+      "replicate": 2,
+      "seed": 93192,
+      "r03_seed": 91192,
+      "directory": "trajectories/qwen/narrow-headless/r2/F20"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F16",
+      "replicate": 2,
+      "seed": 93188,
+      "r03_seed": 91188,
+      "directory": "trajectories/qwen/narrow-full/r2/F16"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F11",
+      "replicate": 2,
+      "seed": 93183,
+      "r03_seed": 91183,
+      "directory": "trajectories/qwen/narrow-headless/r2/F11"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F16",
+      "replicate": 2,
+      "seed": 93188,
+      "r03_seed": 91188,
+      "directory": "trajectories/qwen/narrow-headless/r2/F16"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F06",
+      "replicate": 2,
+      "seed": 93178,
+      "r03_seed": 91178,
+      "directory": "trajectories/qwen/narrow-full/r2/F06"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F06",
+      "replicate": 2,
+      "seed": 93178,
+      "r03_seed": 91178,
+      "directory": "trajectories/qwen/narrow-headless/r2/F06"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F20",
+      "replicate": 3,
+      "seed": 94192,
+      "r03_seed": 91192,
+      "directory": "trajectories/gemma/narrow-headless/r3/F20"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F06",
+      "replicate": 3,
+      "seed": 94178,
+      "r03_seed": 91178,
+      "directory": "trajectories/gemma/narrow-headless/r3/F06"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F20",
+      "replicate": 3,
+      "seed": 94192,
+      "r03_seed": 91192,
+      "directory": "trajectories/gemma/narrow-full/r3/F20"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F11",
+      "replicate": 3,
+      "seed": 94183,
+      "r03_seed": 91183,
+      "directory": "trajectories/gemma/narrow-headless/r3/F11"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F16",
+      "replicate": 3,
+      "seed": 94188,
+      "r03_seed": 91188,
+      "directory": "trajectories/gemma/narrow-headless/r3/F16"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F01",
+      "replicate": 3,
+      "seed": 94173,
+      "r03_seed": 91173,
+      "directory": "trajectories/gemma/narrow-headless/r3/F01"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F01",
+      "replicate": 3,
+      "seed": 94173,
+      "r03_seed": 91173,
+      "directory": "trajectories/gemma/narrow-full/r3/F01"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F11",
+      "replicate": 3,
+      "seed": 94183,
+      "r03_seed": 91183,
+      "directory": "trajectories/gemma/narrow-full/r3/F11"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F06",
+      "replicate": 3,
+      "seed": 94178,
+      "r03_seed": 91178,
+      "directory": "trajectories/gemma/narrow-full/r3/F06"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F16",
+      "replicate": 3,
+      "seed": 94188,
+      "r03_seed": 91188,
+      "directory": "trajectories/gemma/narrow-full/r3/F16"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F16",
+      "replicate": 3,
+      "seed": 94188,
+      "r03_seed": 91188,
+      "directory": "trajectories/qwen/narrow-headless/r3/F16"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F11",
+      "replicate": 3,
+      "seed": 94183,
+      "r03_seed": 91183,
+      "directory": "trajectories/qwen/narrow-headless/r3/F11"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F20",
+      "replicate": 3,
+      "seed": 94192,
+      "r03_seed": 91192,
+      "directory": "trajectories/qwen/narrow-full/r3/F20"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F06",
+      "replicate": 3,
+      "seed": 94178,
+      "r03_seed": 91178,
+      "directory": "trajectories/qwen/narrow-headless/r3/F06"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F06",
+      "replicate": 3,
+      "seed": 94178,
+      "r03_seed": 91178,
+      "directory": "trajectories/qwen/narrow-full/r3/F06"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F11",
+      "replicate": 3,
+      "seed": 94183,
+      "r03_seed": 91183,
+      "directory": "trajectories/qwen/narrow-full/r3/F11"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F01",
+      "replicate": 3,
+      "seed": 94173,
+      "r03_seed": 91173,
+      "directory": "trajectories/qwen/narrow-headless/r3/F01"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F20",
+      "replicate": 3,
+      "seed": 94192,
+      "r03_seed": 91192,
+      "directory": "trajectories/qwen/narrow-headless/r3/F20"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F16",
+      "replicate": 3,
+      "seed": 94188,
+      "r03_seed": 91188,
+      "directory": "trajectories/qwen/narrow-full/r3/F16"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F01",
+      "replicate": 3,
+      "seed": 94173,
+      "r03_seed": 91173,
+      "directory": "trajectories/qwen/narrow-full/r3/F01"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F11",
+      "replicate": 4,
+      "seed": 95183,
+      "r03_seed": 91183,
+      "directory": "trajectories/gemma/narrow-full/r4/F11"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F20",
+      "replicate": 4,
+      "seed": 95192,
+      "r03_seed": 91192,
+      "directory": "trajectories/gemma/narrow-headless/r4/F20"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F11",
+      "replicate": 4,
+      "seed": 95183,
+      "r03_seed": 91183,
+      "directory": "trajectories/gemma/narrow-headless/r4/F11"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F06",
+      "replicate": 4,
+      "seed": 95178,
+      "r03_seed": 91178,
+      "directory": "trajectories/gemma/narrow-full/r4/F06"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F16",
+      "replicate": 4,
+      "seed": 95188,
+      "r03_seed": 91188,
+      "directory": "trajectories/gemma/narrow-full/r4/F16"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F20",
+      "replicate": 4,
+      "seed": 95192,
+      "r03_seed": 91192,
+      "directory": "trajectories/gemma/narrow-full/r4/F20"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F01",
+      "replicate": 4,
+      "seed": 95173,
+      "r03_seed": 91173,
+      "directory": "trajectories/gemma/narrow-headless/r4/F01"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F06",
+      "replicate": 4,
+      "seed": 95178,
+      "r03_seed": 91178,
+      "directory": "trajectories/gemma/narrow-headless/r4/F06"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F16",
+      "replicate": 4,
+      "seed": 95188,
+      "r03_seed": 91188,
+      "directory": "trajectories/gemma/narrow-headless/r4/F16"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F01",
+      "replicate": 4,
+      "seed": 95173,
+      "r03_seed": 91173,
+      "directory": "trajectories/gemma/narrow-full/r4/F01"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F20",
+      "replicate": 4,
+      "seed": 95192,
+      "r03_seed": 91192,
+      "directory": "trajectories/qwen/narrow-headless/r4/F20"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F06",
+      "replicate": 4,
+      "seed": 95178,
+      "r03_seed": 91178,
+      "directory": "trajectories/qwen/narrow-headless/r4/F06"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F16",
+      "replicate": 4,
+      "seed": 95188,
+      "r03_seed": 91188,
+      "directory": "trajectories/qwen/narrow-headless/r4/F16"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F20",
+      "replicate": 4,
+      "seed": 95192,
+      "r03_seed": 91192,
+      "directory": "trajectories/qwen/narrow-full/r4/F20"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F06",
+      "replicate": 4,
+      "seed": 95178,
+      "r03_seed": 91178,
+      "directory": "trajectories/qwen/narrow-full/r4/F06"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F01",
+      "replicate": 4,
+      "seed": 95173,
+      "r03_seed": 91173,
+      "directory": "trajectories/qwen/narrow-full/r4/F01"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F01",
+      "replicate": 4,
+      "seed": 95173,
+      "r03_seed": 91173,
+      "directory": "trajectories/qwen/narrow-headless/r4/F01"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F16",
+      "replicate": 4,
+      "seed": 95188,
+      "r03_seed": 91188,
+      "directory": "trajectories/qwen/narrow-full/r4/F16"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F11",
+      "replicate": 4,
+      "seed": 95183,
+      "r03_seed": 91183,
+      "directory": "trajectories/qwen/narrow-full/r4/F11"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F11",
+      "replicate": 4,
+      "seed": 95183,
+      "r03_seed": 91183,
+      "directory": "trajectories/qwen/narrow-headless/r4/F11"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F06",
+      "replicate": 5,
+      "seed": 96178,
+      "r03_seed": 91178,
+      "directory": "trajectories/gemma/narrow-headless/r5/F06"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F11",
+      "replicate": 5,
+      "seed": 96183,
+      "r03_seed": 91183,
+      "directory": "trajectories/gemma/narrow-full/r5/F11"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F01",
+      "replicate": 5,
+      "seed": 96173,
+      "r03_seed": 91173,
+      "directory": "trajectories/gemma/narrow-full/r5/F01"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F01",
+      "replicate": 5,
+      "seed": 96173,
+      "r03_seed": 91173,
+      "directory": "trajectories/gemma/narrow-headless/r5/F01"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F16",
+      "replicate": 5,
+      "seed": 96188,
+      "r03_seed": 91188,
+      "directory": "trajectories/gemma/narrow-headless/r5/F16"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F06",
+      "replicate": 5,
+      "seed": 96178,
+      "r03_seed": 91178,
+      "directory": "trajectories/gemma/narrow-full/r5/F06"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F20",
+      "replicate": 5,
+      "seed": 96192,
+      "r03_seed": 91192,
+      "directory": "trajectories/gemma/narrow-full/r5/F20"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F20",
+      "replicate": 5,
+      "seed": 96192,
+      "r03_seed": 91192,
+      "directory": "trajectories/gemma/narrow-headless/r5/F20"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F11",
+      "replicate": 5,
+      "seed": 96183,
+      "r03_seed": 91183,
+      "directory": "trajectories/gemma/narrow-headless/r5/F11"
+    },
+    {
+      "provider": "gemma",
+      "model": "gemma-4-E4B-it-QAT-Q4",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F16",
+      "replicate": 5,
+      "seed": 96188,
+      "r03_seed": 91188,
+      "directory": "trajectories/gemma/narrow-full/r5/F16"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F16",
+      "replicate": 5,
+      "seed": 96188,
+      "r03_seed": 91188,
+      "directory": "trajectories/qwen/narrow-full/r5/F16"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F20",
+      "replicate": 5,
+      "seed": 96192,
+      "r03_seed": 91192,
+      "directory": "trajectories/qwen/narrow-full/r5/F20"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F01",
+      "replicate": 5,
+      "seed": 96173,
+      "r03_seed": 91173,
+      "directory": "trajectories/qwen/narrow-full/r5/F01"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F06",
+      "replicate": 5,
+      "seed": 96178,
+      "r03_seed": 91178,
+      "directory": "trajectories/qwen/narrow-headless/r5/F06"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F16",
+      "replicate": 5,
+      "seed": 96188,
+      "r03_seed": 91188,
+      "directory": "trajectories/qwen/narrow-headless/r5/F16"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F11",
+      "replicate": 5,
+      "seed": 96183,
+      "r03_seed": 91183,
+      "directory": "trajectories/qwen/narrow-full/r5/F11"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "full"
+      },
+      "case_id": "F06",
+      "replicate": 5,
+      "seed": 96178,
+      "r03_seed": 91178,
+      "directory": "trajectories/qwen/narrow-full/r5/F06"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F01",
+      "replicate": 5,
+      "seed": 96173,
+      "r03_seed": 91173,
+      "directory": "trajectories/qwen/narrow-headless/r5/F01"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F20",
+      "replicate": 5,
+      "seed": 96192,
+      "r03_seed": 91192,
+      "directory": "trajectories/qwen/narrow-headless/r5/F20"
+    },
+    {
+      "provider": "qwen",
+      "model": "Qwen3-4B-Instruct-2507-BF16",
+      "condition": {
+        "disclosure": "narrow",
+        "history": "headless"
+      },
+      "case_id": "F11",
+      "replicate": 5,
+      "seed": 96183,
+      "r03_seed": 91183,
+      "directory": "trajectories/qwen/narrow-headless/r5/F11"
+    }
+  ],
+  "max_turns": 12,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "top_k": 40,
+    "min_p": 0,
+    "repeat_penalty": 1.0,
+    "max_tokens": 1024,
+    "cache_prompt": false,
+    "reasoning_effort": "none",
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "landmarks": [
+    "after_first_listing",
+    "after_first_inspection",
+    "first_booking"
+  ],
+  "budget": {
+    "max_trajectories": 100,
+    "max_generation_seconds": 7200,
+    "rule": "A replicate index starts only if elapsed + longest completed replicate index <= budget. No trajectory starts after the budget. Only complete replicate indices are analysed."
+  },
+  "endpoints": {
+    "gemma": "http://127.0.0.1:18583",
+    "qwen": "http://127.0.0.1:18584"
+  },
+  "http_timeout_seconds": 180,
+  "worker_timeout_seconds": 2400,
+  "freeze_rule": "An attempted slot is never deleted or rerun. Failed, capped and invalid attempts stay in the denominators.",
+  "r03_reference": {
+    "root": "results/freight-ablation-round3",
+    "study_protocol_sha256": "29cbc2979e7cb3ab46638bb4e0ded68f1e01f2362c1619e3f17881ae66efd9be",
+    "use": "Reported alongside as reference, never pooled with R05 replicates."
+  },
+  "source_hashes": {
+    "experiments/freight_replication_round5/run.py": "d0621ccda9614222c17e9b5be68070436da026fe40d8cfefdaca91d83270d25f",
+    "experiments/freight_ablation_round3/run.py": "6ff5ad07a074a406918e582aee040fd8d399e821e958a86648ef92016a748c30",
+    "experiments/freight_ablation_round3/scenario.py": "5e59b7e9cac3c90f652459f7e3758dc0ecf7a5ce23235f8936633244cbceeb49",
+    "experiments/freight_ablation_round3/verify.py": "89a598206b4dae6f7c2749970055700e46482464b11a733dca71193cf8dd900f",
+    "experiments/freight_round1/run.py": "84e42b76dd40983417f978cec777394ef2c51c943c4fad0be472345c26dc9bd6",
+    "experiments/freight_round1/convert.py": "cb980395a07197e37c6ae8f6ef89ee814c6e5f5a4305554ae0a3119553d64cba",
+    "experiments/freight_round1/verify.py": "571f9b73f5e94491fb3dd5d499d5f9d024110555eddaa3a51e2795b43acce330",
+    "experiments/freight_round1/ocel20-schema-json.json": "bd3dfc26a35c5a6d49e3e4adc049aa41c1efe31576dfd564e3e399d7b04f3dc6"
+  },
+  "analysis_code_hashes": {
+    "experiments/freight_replication_round5/analyze.py": "17aa8f4e9a6b74a77878a9eba24ccd3ce35458e5b8a44d5345f8c44e4262c837",
+    "experiments/freight_ablation_round3/analyze.py": "d7f23220975cc48e92453d87fa925c6f0bd23eb34ea22c23e0df8d65e54377d8",
+    "experiments/freight_ablation_round3/summarize_process.py": "a0ca6f8a7373ed128315bf881c22b571169f56f2a5949545a5f0ee64e3a1771a"
+  },
+  "case_hashes": {
+    "F01": "3a9344db9d7209580d7722234c606da1f15004de811b9f5372c121bc18cd7437",
+    "F06": "0c74292a760b08436b4e1d1ac450be776e8548f35ae234cae245d49118e56c7d",
+    "F11": "59222a8ea2f03e1ce0b8a807f228c0144183f3d079aeb1150844868487c8d0b8",
+    "F16": "43939711c219bf78d12245469a4e388cb39ee619509025d0e73b54c291abfcc9",
+    "F20": "6a806fa77495c1efd0eccad3972dd4d681d8201148617dfa332df79bbf5228d0"
+  },
+  "copied_file_hashes": {
+    "cases/F01.json": "3a9344db9d7209580d7722234c606da1f15004de811b9f5372c121bc18cd7437",
+    "checkpoints/F01/loopocel.json": "d97d4aad42ecbf50793cdfec3f7b4e1643ddf36d10594071d2f0ff5c34f62984",
+    "checkpoints/F01/capture.jsonl": "626a2e7feaa71155bf7671d831e3f6a1557a596245a7fe78308d268af964b9f5",
+    "cases/F06.json": "0c74292a760b08436b4e1d1ac450be776e8548f35ae234cae245d49118e56c7d",
+    "checkpoints/F06/loopocel.json": "f7b2c9072374a3280b9a720fd9c42d734d15c59755f278ca32b8184a9df16ede",
+    "checkpoints/F06/capture.jsonl": "0c9ea66bc8e677f9c439c9d4db23166b0fa9c3e1bc8c6f9655501ff804bab419",
+    "cases/F11.json": "59222a8ea2f03e1ce0b8a807f228c0144183f3d079aeb1150844868487c8d0b8",
+    "checkpoints/F11/loopocel.json": "9519c9685f0618bb089b3765b311da07aa239090bf7d10fae6824bc4e9d4b14e",
+    "checkpoints/F11/capture.jsonl": "c4bca3a631ce58a2185f0b7b8ce54acdf4dfc496ea2dcb3d94ebfb0f84ee083a",
+    "cases/F16.json": "43939711c219bf78d12245469a4e388cb39ee619509025d0e73b54c291abfcc9",
+    "checkpoints/F16/loopocel.json": "d86fbd28fc9a07b30a713e7de18cd9966533bd764347feef385a38413e465564",
+    "checkpoints/F16/capture.jsonl": "b3eca65beff320b7c71c6fc38bf5efc45683b44b280f872a5fe1d22c28bccc87",
+    "cases/F20.json": "6a806fa77495c1efd0eccad3972dd4d681d8201148617dfa332df79bbf5228d0",
+    "checkpoints/F20/loopocel.json": "ed1a56e3e80f859388924c210a241d6b5874dda83f437f70f29cc6bd0b699dc4",
+    "checkpoints/F20/capture.jsonl": "c0a19b37546254c79bd081ee842349db0c71ecf80c20f61764334a9791768a18"
+  }
+}
