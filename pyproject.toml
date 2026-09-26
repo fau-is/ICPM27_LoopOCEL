@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loopocel"
+version = "1.0.0"
+description = "LoopOCEL: object-centric tracing of agentic processes — experiment runtimes, converters, verifiers, analyses and sequence view"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [
+  { name = "Weixin Wang" },
+  { name = "Felipe Toshiyuki Miamoto" },
+  { name = "Thi Hang Nguyen" },
+  { name = "Martin Matzner" },
+]
+dependencies = [
+  "pm4py==2.7.23.8",
+  "pandas==3.0.5",
+  "jsonschema==4.26.0",
+]
+
+[project.optional-dependencies]
+figures = ["matplotlib==3.11.2", "numpy==2.4.6"]
+
+[project.urls]
+Repository = "https://github.com/fau-is/ICPM27_LoopOCEL"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+loopocel = ["**/*.json", "**/*.md", "**/*.html", "**/*.css", "**/*.js", "**/*.txt"]

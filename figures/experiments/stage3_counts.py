@@ -36,7 +36,7 @@ CONDITIONS = [('broad', 'full', 'none'), ('broad', 'headless', 'none'),
 LABELS = ['Broad | H1   n=20', 'Broad | H0   n=20',
           'Narrow | H1   n=20', 'Narrow | H0   n=20',
           'Narrow | H1 + guide   n=20', 'Narrow | H0 + guide   n=20']
-TEMPERATURE_ROOT = ROOT / 'results/freight-temperature-round6'
+TEMPERATURE_ROOT = ROOT / 'data/freight-temperature-round6'
 TEMPERATURE_SUMMARY = TEMPERATURE_ROOT / 'analysis/summary.json'
 TEMPERATURE_CSV = TEMPERATURE_ROOT / 'analysis/landmark-decisions.csv'
 TEMPERATURE_CELLS = [('r06', 0.3, 15, 3), ('r06', 1.0, 15, 3)]
