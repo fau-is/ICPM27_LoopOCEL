@@ -11,8 +11,9 @@ This repository contains the **experiment code** — the simulation runtimes, th
 converters that construct LoopOCEL logs, the verifiers that check those logs
 against the captured evidence, the analysis and audit scripts, their test
 suites, the sequence-view package and the generator of the results figure — and
-the **minimal data** needed to re-run the reconstruction check and recompute the
-context-ablation tables.
+the **minimal data** needed to re-run the reconstruction check, verify every
+released trajectory against its raw capture, and recompute the context-ablation
+and temperature tables.
 
 ## Layout
 
@@ -162,6 +163,10 @@ result files, which are not part of this repository.
 | `results/freight-ablation-round3/cases/` | the twenty authored case definitions of the context-ablation study |
 | `results/freight-ablation-round3/trajectories/` | per trajectory: the constructed OCEL log and the three sidecars the analysis reads (`protocol.json`, `run-result.json`, `decision-index.json`) |
 | `results/freight-ablation-round3-skill/trajectories/` | the guidance-extension cohort, same four files per trajectory; its case definitions are derived from the baseline and are not duplicated |
+| `results/freight-ablation-round3/provider-captures-and-checkpoints.tar.gz` | per trajectory: the raw provider request and response files (`provider/turn-*`), `capture.jsonl`, `service.jsonl` and `harness-oracle.json`; plus the twenty frozen initial-state checkpoints that the verifier binds |
+| `results/freight-ablation-round3-skill/provider-captures-and-checkpoints.tar.gz` | the same for the guidance-extension cohort |
+| `results/freight-replication-round5/` | seed replication (100 trajectories on five worlds): frozen study protocol, case definitions, the same four files per trajectory, and an archive of captures and checkpoints |
+| `results/freight-temperature-round6/` | temperature study (144 trajectories): frozen study protocol, case definitions, evidence manifest, the same four files per trajectory, and an archive of captures and checkpoints |
 
 Re-run the reconstruction check on the witness:
 
@@ -187,9 +192,56 @@ python experiments/freight_ablation_round3/analyze_skill.py results/freight-abla
   --baseline results/freight-ablation-round3 --output <out-dir>
 ```
 
-Raw provider captures, service journals and per-trajectory verification receipts
-of the ablation study are not included; the released verifier regenerates
-receipts from a trajectory that has its capture.
+Verify a context-ablation trajectory against its raw capture. The archives hold
+the captures and the frozen checkpoints; `prepare` refuses to run on a root that
+already has checkpoints, so write the protocols first and extract afterwards
+(extraction replaces the regenerated checkpoints with the frozen ones, whose
+hashes the per-trajectory `protocol.json` files record):
+
+```sh
+python experiments/freight_ablation_round3/run.py prepare results/freight-ablation-round3
+python experiments/freight_ablation_round3/skill_run.py prepare results/freight-ablation-round3-skill \
+  --baseline results/freight-ablation-round3
+tar -xzf results/freight-ablation-round3/provider-captures-and-checkpoints.tar.gz \
+  -C results/freight-ablation-round3
+tar -xzf results/freight-ablation-round3-skill/provider-captures-and-checkpoints.tar.gz \
+  -C results/freight-ablation-round3-skill
+python experiments/freight_ablation_round3/verify.py \
+  results/freight-ablation-round3/trajectories/qwen/narrow-full/F01 --output <out-dir>
+```
+
+Verify the seed-replication and temperature trajectories the same way. Their
+roots ship the frozen study protocol and case definitions, so no `prepare` step
+is needed:
+
+```sh
+tar -xzf results/freight-replication-round5/provider-captures-and-checkpoints.tar.gz \
+  -C results/freight-replication-round5
+tar -xzf results/freight-temperature-round6/provider-captures-and-checkpoints.tar.gz \
+  -C results/freight-temperature-round6
+python experiments/freight_ablation_round3/verify.py \
+  results/freight-replication-round5/trajectories/qwen/narrow-full/r1/F01 --output <out-dir>
+```
+
+Recompute the temperature tables and the treatment audit. The analysis rehashes
+the captured evidence, so extract the temperature archive first; the
+context-ablation and seed-replication roots serve as read-only temperature-0.7
+references, and the context-ablation root needs its `prepare` step:
+
+```sh
+python experiments/freight_temperature_round6/analyze.py results/freight-temperature-round6 \
+  --output <out-dir> --reference r03=results/freight-ablation-round3 \
+  --reference r05=results/freight-replication-round5 --bootstrap 2000
+python experiments/freight_temperature_round6/audit_treatment.py results/freight-temperature-round6 \
+  --output <out-dir>
+```
+
+The seed-replication analysis (`experiments/freight_replication_round5/analyze.py`)
+binds every trajectory to an execution manifest that also hashes files not
+released here (verification receipts and provider property dumps), so it does
+not run on this repository; the seed-replication records can be inspected and
+verified trajectory by trajectory. Verification receipts are not shipped for any
+round; the verifier writes its own.
 
 ## Reproducibility scope
 
@@ -201,14 +253,24 @@ This repository is deliberately minimal. It supports three things:
   round 2 retail study runs from the public source: fetch it with
   `experiments/tau_retail_round2/fetch_source.py`, then convert and verify with
   the released code. Neither needs any file from the authors' runs.
-- **Recompute the model-dependent studies** from constructed logs with the
-  released analysis code (`analyze.py` of rounds 3, 5 and 6 and
-  `audit_treatment.py` of round 6), where those logs are available.
+- **Recompute the model-dependent studies** from the released logs with the
+  released analysis code: `analyze.py` of rounds 3 and 6 and
+  `audit_treatment.py` of round 6 reproduce the reported tables; the round 5
+  analysis is bound to a retained execution manifest and does not run here.
 - **Re-run the reconstruction check** on a complete witness trajectory with
-  `experiments/freight_round1/verify.py`.
+  `experiments/freight_round1/verify.py`, and the per-trajectory verification
+  of every released freight trajectory against its raw capture with
+  `experiments/freight_ablation_round3/verify.py`.
 
-Verification receipts, analysis outputs and the authors' result notes are not
-part of this repository; the released verifiers and analysis scripts regenerate
-their own outputs. Raw provider captures, service and state journals and the
-records of the remaining runs are retained by the authors and available on
-request.
+Verification receipts, analysis outputs, the round 5 execution manifest, the
+authors' result notes and the round 1 development runs are not part of this
+repository; the released verifiers and analysis scripts regenerate their own
+outputs, and the retained records are available on request.
+
+## Licence
+
+The code is released under the MIT licence (`LICENSE`) and the data under
+`results/` under the Creative Commons Attribution 4.0 licence (`LICENSE-DATA`).
+The OCEL 2.0 JSON schema in `experiments/freight_round1/` is the unchanged file
+published by ocel-standard.org, and the τ-bench retail source is governed by
+the terms of its benchmark repository.
