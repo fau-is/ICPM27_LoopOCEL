@@ -4,8 +4,9 @@ Recomputes, without model calls, the counts of the intervention analysis: the
 results per condition (variants, order fit, repeats, optimal bookings, Turns),
 the pairs of trajectories that differ in the submitted input, in the requested
 operations and in three readings of the trace, the checks of the setup, the
-repeated inspections with and without the earlier result in the input, and the
-comparison of a trace's earlier events with the recorded input.
+repeated inspections with and without the earlier result in the input and
+after a rejected booking, and the comparison of a trace's earlier events with
+the recorded input.
 
 Operations, outcomes, targets, booking outcomes and the results a Prompt holds
 are read from each trajectory's LoopOCEL log. The saved provider requests give
@@ -115,16 +116,23 @@ def read_log_turns(log, sailings, where):
         described = {oid for oid in log.to(result, "describesObject") if oid in sailings}
         return CODES[log.payload[request]["name"]], described, sailing_records(content["result"])
 
+    def of_rejected_booking(result):
+        request = one(log.to(result, "resultOf"), f"request of {result} in {where}")
+        execution = one(log.to(request, "hasExecution"), f"Execution of {request} in {where}")
+        return (log.payload[request]["name"], log.payload[execution]["outcome"]) == ("book_shipment", "rejected")
+
     turns = []
     for tid in ordered:
         prompt = one(log.to(tid, "hasPrompt"), f"Prompt of {tid} in {where}")
         response = one(log.to(tid, "hasResponse"), f"Response of {tid} in {where}")
         direct = log.to(prompt, "hasActionResult")
         carried = [r for h in log.to(prompt, "hasHistory") for r in log.to(h, "hasSourceActionResult")]
-        held = [source(r) for r in dict.fromkeys(carried + direct)]
+        results = list(dict.fromkeys(carried + direct))
+        held = [source(r) for r in results]
         turn = {
             "listed": {s for code, described, _ in held if code == "L" for s in described},
             "inspected": {s for code, described, _ in held if code == "I" for s in described},
+            "holds_rejected_booking": any(of_rejected_booking(r) for r in results),
             "direct": [source(r) for r in direct],
             "outcome": "", "target": None, "returned": {}, "described": set(),
         }
@@ -237,9 +245,10 @@ def order_fit(turns):
 
 def count_repeats(turns):
     """Repeated inspections of a sailing, with what the Prompt of the repeating Turn held."""
-    counts, earlier = Counter(), defaultdict(list)
+    counts, earlier, booking_rejected = Counter(), defaultdict(list), False
     for previous, turn in zip([None] + turns, turns):
         if turn["code"] != "I":
+            booking_rejected |= (turn["code"], turn["outcome"]) == ("B", "rejected")
             continue
         target = turn["target"]
         record = turn["returned"].get(target)
@@ -250,6 +259,8 @@ def count_repeats(turns):
             latest = turn["direct"][-1] if turn["direct"] else None
             counts["latest_result_is_listing_of_sailing"] += bool(latest) and latest[0] == "L" and target in latest[1]
             counts["same_record_returned"] += record == earlier[target][-1]
+            counts["after_rejected_booking"] += booking_rejected
+            counts["rejected_booking_in_input"] += turn["holds_rejected_booking"]
         earlier[target].append(record)
     return counts
 
@@ -463,7 +474,8 @@ def repeat_summary(runs):
         summary[history] = {"repeats": total["count"], "per_setup": per_setup,
                             **{key: total[key] for key in ("earlier_result_in_input", "directly_after_inspection",
                                                            "latest_result_is_listing_of_sailing",
-                                                           "same_record_returned")}}
+                                                           "same_record_returned", "after_rejected_booking",
+                                                           "rejected_booking_in_input")}}
     return summary
 
 
@@ -476,12 +488,14 @@ def input_summary(runs):
             "headless_turns_where_earlier_events_give_them": headless["prefix_equals_request"]}
 
 
-def example(index, setup="qwen", scenario="F13", disclosure="broad"):
+def example(index, setup="qwen", scenario="F18", disclosure="broad"):
     rows = {}
     for history in HISTORIES:
         rows[history] = [
             {"turn": k, "from_listing": sorted(s[-1] for s in turn["listed"]),
-             "from_inspection": sorted(s[-1] for s in turn["inspected"]), "operation": short_operation(turn)}
+             "from_inspection": sorted(s[-1] for s in turn["inspected"]),
+             "rejected_booking": turn["holds_rejected_booking"],
+             "operation": short_operation(turn), "outcome": turn["outcome"]}
             for k, turn in enumerate(index[setup, f"{disclosure}-{history}", scenario]["turns"], 1)]
     return rows
 
@@ -534,14 +548,17 @@ def tables(summary):
     for row in summary["per_pair"]:
         lines.append(f"| {row['setting']} | {row['setup']} | {row['pairs']} | "
                      + " | ".join(str(row[flag]) for flag in FLAGS) + " |")
-    lines += ["", "Example (sailing records in the input: from a listing; from an inspection)", "",
+    lines += ["", "Example (sailing records in the input: from a listing; from an inspection; "
+              "R: the result of a rejected booking)", "",
               "| Turn | Full history: input | operation | Headless: input | operation |", "|---|---|---|---|---|"]
     full, headless = summary["example"]["full"], summary["example"]["headless"]
     for a, b in zip_longest(full, headless):
         cells = []
         for row in (a, b):
             cells += ["", ""] if row is None else [
-                f"{','.join(row['from_listing']) or '-'}; {','.join(row['from_inspection']) or '-'}", row["operation"]]
+                f"{','.join(row['from_listing']) or '-'}; {','.join(row['from_inspection']) or '-'}"
+                + ("; R" if row["rejected_booking"] else ""),
+                row["operation"] + (" rejected" if row["outcome"] == "rejected" else "")]
         lines.append(f"| {(a or b)['turn']} | " + " | ".join(cells) + " |")
     return "\n".join(lines) + "\n"
 

@@ -12,9 +12,10 @@ BASELINE = ROOT / "data/freight-ablation-round3"
 SKILL = ROOT / "data/freight-ablation-round3-skill"
 
 
-def turn(code, outcome="success", target=None, inspected=(), direct=(), returned=None):
+def turn(code, outcome="success", target=None, inspected=(), direct=(), returned=None, rejection=False):
     return {"code": code, "arguments": {}, "outcome": outcome, "target": target, "listed": set(),
-            "inspected": set(inspected), "direct": list(direct), "returned": returned or {}, "described": set()}
+            "inspected": set(inspected), "holds_rejected_booking": rejection, "direct": list(direct),
+            "returned": returned or {}, "described": set()}
 
 
 def turns(spec_):
@@ -67,6 +68,19 @@ class RepeatTests(unittest.TestCase):
     def test_consecutive_inspection_of_the_same_sailing(self):
         sequence = [turn("I", target="s:A"), turn("I", target="s:A")]
         self.assertEqual(intervention.count_repeats(sequence)["directly_after_inspection"], 1)
+
+    def test_repeat_after_a_rejected_booking(self):
+        sequence = [
+            turn("I", target="s:A"),
+            turn("I", target="s:A"),
+            turn("B", "rejected", target="s:B"),
+            turn("I", target="s:A", rejection=True),
+            turn("I", target="s:A"),
+        ]
+        counts = intervention.count_repeats(sequence)
+        self.assertEqual(counts["count"], 3)
+        self.assertEqual(counts["after_rejected_booking"], 2)
+        self.assertEqual(counts["rejected_booking_in_input"], 1)
 
 
 class OperationTests(unittest.TestCase):
@@ -148,6 +162,8 @@ class ReleasedTrajectoriesTests(unittest.TestCase):
         repeats = self.summary["repeats"]
         self.assertEqual((repeats["full"]["repeats"], repeats["full"]["per_setup"]), (19, {"gemma": 0, "qwen": 19}))
         self.assertEqual(repeats["full"]["earlier_result_in_input"], 19)
+        self.assertEqual(repeats["full"]["after_rejected_booking"], 19)
+        self.assertEqual(repeats["full"]["rejected_booking_in_input"], 19)
         self.assertEqual(repeats["headless"]["repeats"], 487)
         self.assertEqual(repeats["headless"]["earlier_result_in_input"], 0)
         self.assertEqual(repeats["headless"]["directly_after_inspection"], 0)
@@ -159,11 +175,15 @@ class ReleasedTrajectoriesTests(unittest.TestCase):
 
     def test_example(self):
         full, headless = self.summary["example"]["full"], self.summary["example"]["headless"]
-        self.assertEqual([row["operation"] for row in full], ["L", "I:C", "I:A", "I:B", "B:A", "G", "U", "F"])
+        self.assertEqual([row["operation"] for row in full],
+                         ["L", "I:C", "I:A", "I:B", "B:B", "I:C", "B:C", "G", "U", "F"])
+        self.assertEqual([row["outcome"] for row in full], ["success"] * 4 + ["rejected"] + ["success"] * 4 + [""])
+        self.assertEqual([row["rejected_booking"] for row in full], [False] * 5 + [True] * 5)
+        self.assertEqual(full[5]["from_inspection"], ["A", "B", "C"])
         self.assertEqual([row["operation"] for row in headless],
                          ["L", "I:C", "I:A", "I:B"] + ["I:A", "I:B"] * 4)
         self.assertEqual([row["from_inspection"] for row in headless[2:6]], [["C"], ["A"], ["B"], ["A"]])
-        self.assertEqual(full[4]["from_inspection"], ["A", "B", "C"])
+        self.assertFalse(any(row["rejected_booking"] for row in headless))
 
 
 if __name__ == "__main__":
