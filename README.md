@@ -1,19 +1,25 @@
-# LoopOCEL: Object-Centric Tracing of Agentic Processes
+# LoopOCEL: Object-Centric Event Logs for Intervention Analysis of Agentic Processes
 
 Research artifact for the paper
 
-> **LoopOCEL: Object-Centric Tracing of Agentic Processes**
+> **LoopOCEL: Object-Centric Event Logs for Intervention Analysis of Agentic Processes**
 > Weixin Wang, Felipe Toshiyuki Miamoto, Thi Hang Nguyen, Martin Matzner
 > Friedrich-Alexander University Erlangen-Nuremberg, Nuremberg, Bavaria, Germany
-> Submitted to the 8th International Conference on Process Mining (ICPM 2027).
+> GenAI4PM 2027 workshop at the 8th International Conference on Process Mining (ICPM 2027).
 
 This repository contains the **experiment code** — the simulation runtimes, the
 converters that construct LoopOCEL logs, the verifiers that check those logs
 against the captured evidence, the analysis and audit scripts, their test
 suites, the sequence-view package and the generator of the results figure — and
 the **released data** needed to re-run the reconstruction check, verify every
-released trajectory against its raw capture, and recompute the context-ablation
-and temperature tables.
+released trajectory against its raw capture, and recompute the intervention
+analysis of the paper as well as the context-ablation and temperature tables.
+
+The paper reports the construction checks of rounds 1, 2 and 4 and the
+intervention analysis on the 240 freight trajectories of round 3 (160
+context-ablation trajectories and 80 with the procedural skill). The seed
+replication of round 5 and the temperature study of round 6 are additional
+studies that the paper does not report.
 
 ## Layout
 
@@ -23,7 +29,7 @@ and temperature tables.
 | `src/loopocel/llm.py` | The single HTTP client through which every runtime calls a model |
 | `src/loopocel/freight_round1/` | Primary freight run: runtime, OCEL converter, verifier, OCEL 2.0 JSON schema |
 | `src/loopocel/tau_retail_round2/` | Retail study: source fetcher, converter, verifier, transcript audit, analysis |
-| `src/loopocel/freight_ablation_round3/` | Context-ablation study: scenario, runtime, verifier, analyses, procedural skill template |
+| `src/loopocel/freight_ablation_round3/` | Context-ablation study: scenario, runtime, verifier, analyses including the intervention analysis, procedural skill template |
 | `src/loopocel/freight_fixture_round4/` | Deterministic scripted fixture: generator, checks, verifier, corpus scan |
 | `src/loopocel/freight_replication_round5/` | Seed replication: runtime and analysis |
 | `src/loopocel/freight_temperature_round6/` | Temperature study: runtime, treatment audit, analysis |
@@ -66,7 +72,9 @@ python -m unittest discover -s tests -t . -p 'test_*.py' -v
 node tests/sequence/validate_sequence_corpus_node.js   # browser-viewer checks, optional
 ```
 
-Most suites are offline. The round 5 and round 6 suites read the
+Most suites are offline. The intervention-analysis suite checks the paper's
+counts on the released trajectories and skips that part until the two round 3
+archives are unpacked. The round 5 and round 6 suites read the
 context-ablation study root with its archive unpacked and its protocol written
 (the *Released data* section shows both steps); before that they report the
 missing protocol. Three tests read files that are not released and report a
@@ -178,13 +186,17 @@ records `/health` when the server offers it.
 
 ## Which script produces which paper artifact
 
-Named without their outputs; the underlying inputs are the authors' retained
-result files, which are not part of this repository.
-
 | Paper artifact | Produced by |
 |---|---|
-| Figure `stage3-decision-counts` (decision distributions) | `figures/experiments/stage3_counts.py` |
-| Evaluation-table per-log check counts | each round's `verify.py` / `verify_fixture.py` |
+| Log construction evaluation: checks and introduced errors on the Gemma run, the hand-written log and the retail transcripts | `loopocel.freight_round1.verify`, `loopocel.freight_fixture_round4.verify_fixture`, `loopocel.tau_retail_round2.verify` |
+| Intervention analysis: the tables of results per condition, of differing pairs and of the running example, and the counts over trajectories, pairs, Turns and repeats in the text of that section | `loopocel.freight_ablation_round3.analyze_intervention` |
+
+Not reported in the paper; the inputs of the figure generator are the authors'
+retained result files, which are not part of this repository:
+
+| Further output | Produced by |
+|---|---|
+| Decision-distribution figure | `figures/experiments/stage3_counts.py` |
 | Context-ablation and process tables | `loopocel.freight_ablation_round3.analyze`, `summarize_process` |
 | Replication table | `loopocel.freight_replication_round5.analyze` |
 | Temperature table and treatment audit | `loopocel.freight_temperature_round6.analyze`, `audit_treatment` |
@@ -223,6 +235,25 @@ Re-run the reconstruction check on the witness:
 ```sh
 python -m loopocel.freight_round1.verify data/freight-round1/gemma-04 --output results/witness
 ```
+
+Recompute the intervention analysis of the paper. It reads the 240 trajectories
+of the two round 3 roots with their archives unpacked, needs no `prepare` step
+and no model call, and uses only the Python standard library:
+
+```sh
+python -m loopocel.freight_ablation_round3.analyze_intervention data/freight-ablation-round3 \
+  --skill data/freight-ablation-round3-skill --output results/intervention-analysis
+```
+
+It prints the three tables and writes `summary.json` (all computed counts), `tables.md`,
+`runs.csv` (one row per trajectory) and `pairs.csv` (one row per pair). The
+directory names map to the paper's terms as follows: `gemma` and `qwen` are the
+two model setups, `headless` is the setting without history, and the `-skill`
+conditions are narrow disclosure with the procedural skill. Operations,
+outcomes, targets, booking outcomes and the results a Prompt holds are read from
+the LoopOCEL logs; the saved requests give the submitted input, and the saved
+requests, responses and service records are used to check the reading of each
+log Turn by Turn.
 
 Recompute the context-ablation tables. The study protocol is not shipped; write
 it first from the released case definitions, which needs no model calls.
@@ -290,9 +321,11 @@ This repository is deliberately minimal. It supports three things:
   `loopocel.tau_retail_round2.fetch_source`, then convert and verify with the
   released code. Neither needs any file from the authors' runs.
 - **Recompute the model-dependent studies** from the released logs with the
-  released analysis code: `analyze` of rounds 3 and 6 and `audit_treatment` of
-  round 6 reproduce the reported tables; the round 5 analysis is bound to a
-  retained execution manifest and does not run here.
+  released analysis code: `analyze_intervention` of round 3 reproduces the
+  tables of the paper's intervention analysis and the counts listed above; `analyze` of rounds 3
+  and 6 and `audit_treatment` of round 6 reproduce the tables of the further
+  studies; the round 5 analysis is bound to a retained execution manifest and
+  does not run here.
 - **Re-run the reconstruction check** on a complete witness trajectory with
   `loopocel.freight_round1.verify`, and the per-trajectory verification of
   every released freight trajectory against its raw capture with
